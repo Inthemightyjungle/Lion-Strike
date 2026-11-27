@@ -2,7 +2,7 @@
  "name": "Lion Strike: F-15SG",
  "short_name": "Lion Strike",
  "description": "16-bit arcade shoot-'em-up: fly RSAF jets through 10 sorties.",
- "id": "./",
+ "id": "/Lion-Strike/",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
