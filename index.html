@@ -533,7 +533,7 @@ function endDrag(){
   if(d.cell){ it.x=d.cell.x; it.y=d.cell.y; it.r=d.r; S.placed.push(it); SFX.pick(); hint(''); }
   else if(d.sell){ const v=Math.floor(ITEMS[it.k].c*0.6); S.coins+=v; SFX.coin(); hint(`${ITEMS[it.k].n} scrapped for ${v} ¢.`); }
   else if(d.over&&d.from==='placed'&&fits({k:it.k,r:d.r,x:d.ox,y:d.oy},null)&&d.r===(it.r||0)){ S.placed.push(it); hint(''); }
-  else { S.stash.push(it); if(d.over){ SFX.no(); hint('That shape does not fit there (check the bay colour). It went back to the stash.'); } else hint(''); }
+  else { S.stash.push(it); if(d.over){ SFX.no(); hint('That shape does not fit there (check the bay colour). It went back to My parts.'); } else hint(''); }
   save(); renderHangar();
 }
 document.addEventListener('pointermove',e=>{ if(drag&&e.pointerId===drag.pid) moveDrag(e); },{passive:false});
@@ -11853,7 +11853,7 @@ function hgJetChip(){ if(!$('#hangar .actions')) return; let c=$('#hgJet');
   const P=curPlane(); c.querySelector('span').innerHTML=`${P.name}<small>${PLANE_ORDER.filter(jetOpen).length>1?'SWITCH JET':'JET'}</small>`;
   const g=c.querySelector('canvas').getContext('2d'), s=planeSprite(P.id); g.clearRect(0,0,44,52); g.imageSmoothingEnabled=false; if(s) g.drawImage(s.img,4,4,36,44); }
 function switchJet(id){ if(!jetOpen(id)) return; const was=S.plane||'f15'; S.plane=id; const moved=applyPlane(true); save(); openHangar();
-  if(id!==was) setTimeout(()=>toast(`Now flying the ${PLANES[id].name}`+(moved?` · ${moved} part${moved>1?'s':''} moved to stash`:'')),250); }
+  if(id!==was) setTimeout(()=>toast(`Now flying the ${PLANES[id].name}`+(moved?` · ${moved} part${moved>1?'s':''} moved to My parts`:'')),250); }
 
 const PERK_IC={armour:'#ffcf3a',payload:'#ff8a5c',agile:'#7dffbc',rate:'#ffe25a',stealth:'#9aa8ff',sensor:'#5ff2ff',emp:'#9dffcb'};
 const EMP_ROWS=['..#####..','.#.....#.','#...#...#','#..##...#','#.#####.#','#...##..#','#...#...#','.#.....#.','..#####..'];
@@ -11917,7 +11917,7 @@ function perkIcon(k){ if(typeof V13_DATA!=='undefined'&&V13_DATA['perk_'+k]) ret
 const PSEL={i:0,from:0,t:1,cb:null,raf:0,sx:null,mode:'new',sim:null,dir:1};
 function openPlaneSelect(cb,mode){ PSEL.cb=cb; PSEL.mode=mode||'new'; const cur=S.plane&&jetOpen(S.plane)?S.plane:'f15'; PSEL.i=Math.max(0,PLANE_ORDER.indexOf(mode==='switch'?(S.plane||'f15'):cur)); PSEL.from=PSEL.i; PSEL.t=1;
   $('#planeSel .ps-h').textContent=PSEL.mode==='switch'?'Switch jet':'Choose your jet';
-  $('#planeSel .ps-sub').textContent=PSEL.mode==='switch'?'PARTS THAT DO NOT FIT GO TO YOUR STASH':'REPUBLIC OF SINGAPORE AIR FORCE';
+  $('#planeSel .ps-sub').textContent=PSEL.mode==='switch'?'PARTS THAT DO NOT FIT GO TO MY PARTS':'REPUBLIC OF SINGAPORE AIR FORCE';
   screenName='planes'; showOnly('#planeSel'); $('#planeSel').scrollTop=0; psRender(); cancelAnimationFrame(PSEL.raf); PSEL.raf=requestAnimationFrame(psLoop); }
 function psGoTo(i){ if(i===PSEL.i) return; PSEL.dir=i>PSEL.i?1:-1; PSEL.from=PSEL.i; PSEL.i=i; PSEL.t=0; SFX.ui(); psRender(); }
 function psMove(d){ psGoTo((PSEL.i+d+PLANE_ORDER.length)%PLANE_ORDER.length); PSEL.dir=d; }
@@ -12131,7 +12131,7 @@ function hgDecorate(){
 }
 
 { const _oh=openHangar; openHangar=function(){ _oh.apply(this,arguments); hint(''); }; }
-{ const _h=hint; hint=function(t){ _h(t||'Drag parts onto slots · 2nd finger rotates.'); }; }
+{ const _h=hint; hint=function(t){ _h(t||'Tap a part, then tap a slot · or drag it.'); }; }
 { const _sd=startDrag; startDrag=function(ev,item,from){ _sd(ev,item,from); if(!drag) return; const k=item.k, z=ITEMS[k].zone;
     hint(`${ITEMS[k].n}: ${isWeapon(k)?'WEAPON → red slots':z==='U'?'UTILITY → green slots':'UTILITY → any slot touching a weapon'}. 2nd finger rotates.`); }; }
 
@@ -12819,7 +12819,7 @@ function ensureUniqueGun(){ const mine=UNIQ[(S&&S.plane)||'f15']||'hcannon'; let
   for(let r=0;r<4;r++) for(let y=0;y<GH;y++) for(let x=0;x<GW;x++) if(put(anchored(mine,r,x,y))) return;
   if(where!==S.stash) S.stash.unshift({id:found.id,k:mine}); S.uniqToast=true; }
 
-{ const _oh=openHangar; openHangar=function(){ const r=_oh.apply(this,arguments); if(S.uniqToast){ S.uniqToast=false; setTimeout(()=>{ try{ toast(ITEMS[UNIQ[S.plane||'f15']].n+' is in your stash. Fit it to the jet: it is your main gun.'); }catch(e){} },500); } return r; }; }
+{ const _oh=openHangar; openHangar=function(){ const r=_oh.apply(this,arguments); if(S.uniqToast){ S.uniqToast=false; setTimeout(()=>{ try{ toast(ITEMS[UNIQ[S.plane||'f15']].n+' is in My parts. Fit it to the jet: it is your main gun.'); }catch(e){} },500); } return r; }; }
 { const _ap=applyPlane; applyPlane=function(force){ const r=_ap.apply(this,arguments); try{ if(S&&S.placed){ const n=S.placed.length; ensureUniqueGun(); if(S.placed.length!==n&&typeof loadout==='function'&&G==null) save(); } }catch(e){ console.warn('uniq',e); } return r; }; }
 
 const JET_HP={f15:4,f16:2,f35:3};
@@ -14751,7 +14751,7 @@ const MEDALS=[
   {id:'ace',n:'Ace of Aces',d:'Destroy 1,000 enemies in total.',m:'silver',sh:'star',rb:['#2a0a3a','#c86bff','#ffffff','#c86bff','#2a0a3a'],ic:'cross',goal:()=>[MEDAL.st.kills,1000]},
   {id:'steady',n:'Steady Hand',d:'Finish sorties 1–10 without using a bomb.',m:'bronze',sh:'cross',rb:['#4a3a10','#e8e0c0','#4a3a10'],ic:'hand'},
   {id:'fleet',n:'Full Hangar',d:'Own all three jets.',m:'silver',sh:'wings',rb:['#0b2a6b','#d0202c','#ffffff','#d0202c','#0b2a6b'],ic:'jet',goal:()=>[PLANE_ORDER.filter(jetOpen).length,3]},
-  {id:'armoury',n:'Quartermaster',d:'Buy every weapon in the supply depot at least once.',m:'bronze',sh:'hex',rb:['#2a3a20','#9dff8a','#2a3a20'],ic:'wrench',goal:()=>[BUY_WEAPONS().filter(k=>MEDAL.st.bought[k]).length,BUY_WEAPONS().length]} ];
+  {id:'armoury',n:'Quartermaster',d:'Buy every weapon in the shop at least once.',m:'bronze',sh:'hex',rb:['#2a3a20','#9dff8a','#2a3a20'],ic:'wrench',goal:()=>[BUY_WEAPONS().filter(k=>MEDAL.st.bought[k]).length,BUY_WEAPONS().length]} ];
 function medalGive(id){ if(MEDAL.st.got[id]) return; MEDAL.st.got[id]=Date.now(); medalSave(); const M=MEDALS.find(m=>m.id===id); if(!M) return; MEDAL.queue.push(M);
   if(G&&screenName==='game'){ G.medalBan={m:M,t:0}; } try{ SFX.merge(); }catch(e){} medalToastPump(); try{ medalRack(); }catch(e){} }
 function medalBombKills(n){ if(n>=15) medalGive('thunder'); }
@@ -16009,10 +16009,10 @@ function shopCoins17(){ const sh=$('#shop'), row=sh&&sh.closest('.row'), h=row&&
 #intelX{ position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); right:10px; z-index:9; width:40px; height:40px; min-width:0 !important; padding:0 !important; font-size:16px !important; line-height:1; }
 #intel .ired{ right:62px !important; }`; document.head.appendChild(st); }
 { const _rh=renderHangar; renderHangar=function(){ offers17(); const r=_rh.apply(this,arguments); try{ shopCoins17(); const rr=$('#btnReroll'); if(rr&&/15/.test(rr.textContent)) rr.textContent=rr.textContent.replace('15','25'); }catch(e){} return r; }; }
-{ const _oh=openHangar; openHangar=function(){ const r=_oh.apply(this,arguments); try{ shopCoins17(); if(S.lzNote){ S.lzNote=0; save(); setTimeout(()=>{ try{ hint('LASER POD recovered from BLACK STAR (no bombs used). It is in your stash.'); }catch(e){} },500); } }catch(e){} return r; }; }
+{ const _oh=openHangar; openHangar=function(){ const r=_oh.apply(this,arguments); try{ shopCoins17(); if(S.lzNote){ S.lzNote=0; save(); setTimeout(()=>{ try{ hint('LASER POD recovered from BLACK STAR (no bombs used). It is in My parts.'); }catch(e){} },500); } }catch(e){} return r; }; }
 document.addEventListener('click',e=>{ const bt=e.target&&e.target.closest&&e.target.closest('#shop .buy'); if(!bt) return; const n0=S.stash.length, c0=S.coins;
   setTimeout(()=>{ if(S.stash.length>n0&&S.coins<c0){ const k=S.stash[S.stash.length-1].k; S.buy17=S.buy17||{}; S.buy17[k]=(S.buy17[k]||0)+1;
-      if(k==='burner'&&burnCap17()){ offers17(); try{ renderHangar(); hint('That is 3 Afterburners: the depot will not stock any more this campaign.'); }catch(_){} } save(); } },0); },true);
+      if(k==='burner'&&burnCap17()){ offers17(); try{ renderHangar(); hint('That is 3 Afterburners: the shop will not stock any more this campaign.'); }catch(_){} } save(); } },0); },true);
 
 { const o=$('#intel'); if(o){ const x=document.createElement('button'); x.id='intelX'; x.className='btn'; x.textContent='X'; x.setAttribute('aria-label','Close intel files');
     x.onclick=e=>{ e.stopPropagation(); const c=$('#intelClose'); if(c) c.click(); }; o.appendChild(x); } }
@@ -16023,7 +16023,7 @@ function ownsK17(k){ return (S.placed||[]).some(i=>i.k===k)||(S.stash||[]).some(
 { const _lc=levelClear; levelClear=function(){ if(G&&G.outroDone&&G.lzDrop&&!G.lzGiven){ G.lzGiven=true; S.stash.push({id:S.nextId++,k:'laser'}); S.lzNote=1; } return _lc.apply(this,arguments); }; }
 function drawLz17(){ const d=G&&G.lzDrop; if(!d||G.lzGiven) return; d.t+=G.lastDtF||1/60; if(d.t>4.5) return; const a=Math.min(1,d.t*3)*(1-sstep(3.8,4.5,d.t)), y=H*0.6;
   ctx.save(); ctx.globalAlpha=a*0.8; pxRect(ctx,0,y-20,W,40,'#1a0b1e'); ctx.globalAlpha=a; ctx.fillStyle='#ff5ad9'; ctx.fillRect(0,y-20,W,1.5); ctx.fillRect(0,y+18.5,W,1.5);
-  hudText('LASER POD RECOVERED',W/2,y-10,'#ff9ae8',2,'center'); hudText('NO BOMBS USED - ADDED TO YOUR STASH',W/2,y+8,'#fff1c0',1,'center'); ctx.restore(); }
+  hudText('LASER POD RECOVERED',W/2,y-10,'#ff9ae8',2,'center'); hudText('NO BOMBS USED - ADDED TO MY PARTS',W/2,y+8,'#fff1c0',1,'center'); ctx.restore(); }
 
 { const _dh=drawHUD; drawHUD=function(p){ _dh(p); if(!G) return; try{ drawIntro17(); drawOD17(); drawLz17(); }catch(e){} }; }
 
@@ -16127,7 +16127,7 @@ medalList=function(){ const o=$('#medals'), L=o.querySelector('.md-list'); L.inn
 
 
 const STATS_URL = 'https://script.google.com/macros/s/AKfycbwK4DQn5O3K7aPopEUSjBd9EECoEk4O27cbckF1tdwY0gPviqfzzQVtvoqcuXYPYwEE/exec';
-const STATS_VER = '18.0';
+const STATS_VER = '18.1';
 window.ST17 = (() => {
   const href = location.href;
   const isApk = /^file:\/\/\/android_asset\//.test(href);
@@ -17808,6 +17808,213 @@ function jkFit18(id,R,w,h,m){ const P=jkMesh(id).p; let x0=1e9,x1=-1e9,y0=1e9,y1
 const HGK18='ls_hgcs18';
 { const _hp=hgPlate18; hgPlate18=function(){ const r=_hp.apply(this,arguments); try{ const m=JSON.parse(localStorage.getItem(HGK18)||'{}'), id=curPlane().id; if(m[id]!==gridCs){ m[id]=gridCs; localStorage.setItem(HGK18,JSON.stringify(m)); } }catch(e){} return r; }; }
 setTimeout(()=>{ try{ if(screenName==='game'||(typeof G!=='undefined'&&G&&!paused)) return; const m=JSON.parse(localStorage.getItem(HGK18)||'{}'), id=curPlane().id; if(m[id]>=20&&m[id]<=46) jkPlate18(id,m[id]); }catch(e){} },3600);
+
+/* =====================================================================
+   V18.1 · friendlier parts and shop
+   · tap a part to pick it up: the slots it can go in glow, tap one to fit
+     it. The button row turns into what you can do with that part:
+     Rotate, Auto fit / Unfit, Sell (asks once more), Info, Cancel
+   · tap a part on the jet for the same thing; dragging still works
+   · MY PARTS and SHOP are shelves of cards you swipe sideways: picture,
+     full name, shape and weight; shop cards carry their price, say when
+     coins are short or no slot is free, and a bought part is in your hand
+     straight away
+   ===================================================================== */
+const PT18={sel:null, confirm:0, press:null, prev:null, syn:0, info:0, lastTap:0};
+const ptCat=k=>isWeapon(k)?'w':'u';
+function ptItem(){ const s=PT18.sel; if(!s) return null; if(s.from==='shop') return {k:s.k}; return (s.from==='placed'?S.placed:S.stash).find(i=>i.id===s.id)||null; }
+function ptRots(k){ const out=[], seen=new Set(); for(let r=0;r<4;r++){ const sig=JSON.stringify(rotCells(ITEMS[k].cells,r)); if(!seen.has(sig)){ seen.add(sig); out.push(r); } } return out; }
+function ptNextRot(k,r){ const R=ptRots(k), sig=JSON.stringify(rotCells(ITEMS[k].cells,r)); let i=R.findIndex(q=>JSON.stringify(rotCells(ITEMS[k].cells,q))===sig); return R[(i+1)%R.length]; }
+/* every valid placement of part k, the wanted rotation first */
+function ptPlacements(k,r0,ignore){ const out=[], seen=new Set();
+  for(let q=0;q<4;q++){ const r=(r0+q)%4, rc=rotCells(ITEMS[k].cells,r), sig=JSON.stringify(rc); if(seen.has(sig)) continue; seen.add(sig);
+    const w=Math.max(...rc.map(c=>c[0]))+1, h=Math.max(...rc.map(c=>c[1]))+1;
+    for(let y=0;y<=GH-h;y++) for(let x=0;x<=GW-w;x++){ const it={k,r,x,y,first:q===0}; if(fits(it,ignore)) out.push(it); } }
+  return out; }
+function ptShape(k,r,px){ const rc=rotCells(ITEMS[k].cells,r||0), w=Math.max(...rc.map(c=>c[0]))+1, h=Math.max(...rc.map(c=>c[1]))+1, u=px||6, col=isWeapon(k)?'#ff8a6c':'#5dffae';
+  return `<svg class="shp18" width="${w*u}" height="${h*u}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${rc.map(([x,y])=>`<rect x="${x+0.08}" y="${y+0.08}" width="0.84" height="0.84" fill="${col}"/>`).join('')}</svg>`; }
+/* run a move through the game's own drag code, so prices, fusion links, sounds and rules all stay the same */
+function ptDo(it,from,act){ if(drag||screenName!=='hangar') return false; const fe={preventDefault(){},stopPropagation(){},pointerId:-18,clientX:-999,clientY:-999,pointerType:'mouse',currentTarget:null,target:null};
+  PT18.syn=1; try{ startDrag(fe,it,from); if(!drag||drag.item!==it) return false;
+    drag.moved=true; drag.t0=0; drag.sell=!!act.sell; drag.over=!!act.cell; drag.cell=act.cell?{k:it.k,r:act.cell.r,x:act.cell.x,y:act.cell.y}:null; if(act.cell) drag.r=act.cell.r;
+    endDrag(); } finally { PT18.syn=0; } return true; }
+function ptSel(s){ PT18.sel=s; PT18.confirm=0; ptPaint(); }
+function ptClear(){ if(PT18.sel){ PT18.sel=null; PT18.confirm=0; ptPaint(); } }
+function ptSay(html){ const h=document.getElementById('hgHint'); if(h) h.innerHTML=html; }
+function ptPlaceAt(x,y){ const s=PT18.sel, it=ptItem(); if(!s||!it) return;
+  if(s.from==='shop'){ try{ SFX.no(); }catch(e){} ptSay(`<b>${ITEMS[s.k].n}</b> <em>BUY IT FIRST, THEN TAP A SLOT</em>`); const b=document.querySelector('#hgSel18 [data-a="buy"]'); if(b){ b.classList.remove('nudge18'); void b.offsetWidth; b.classList.add('nudge18'); } return; }
+  const P=ptPlacements(it.k,s.r,s.from==='placed'?it:null).filter(p=>itemCells(p).some(c=>c[0]===x&&c[1]===y));
+  if(!P.length){ try{ SFX.no(); }catch(e){} ptSay(`<b>${ITEMS[it.k].n}</b> <em class="warn">DOES NOT FIT THERE · TAP A GLOWING SLOT</em>`); return; }
+  const score=p=>{ const c=itemCells(p), a=c[0]; return (p.first?100:0)+(a[0]===x&&a[1]===y?10:0)-Math.abs(p.x-x)-Math.abs(p.y-y); };
+  P.sort((a,b)=>score(b)-score(a)); const id=it.id; PT18.sel=null;
+  if(ptDo(it,s.from,{cell:P[0]})) ptFlash(id); else ptPaint(); }
+function ptAuto(){ const s=PT18.sel, it=ptItem(); if(!s||!it||s.from==='shop') return; const P=ptPlacements(it.k,s.r,s.from==='placed'?it:null);
+  if(!P.length){ try{ SFX.no(); }catch(e){} ptSay(`<b>${ITEMS[it.k].n}</b> <em class="warn">NO FREE SLOT FOR IT · UNFIT SOMETHING FIRST</em>`); return; }
+  const weps=S.placed.filter(p=>p!==it&&isWeapon(p.k)), buff=ITEMS[it.k].t==='buff';
+  const score=p=>(buff?10*weps.filter(w=>adjacent(p,w)).length:0)+(p.first?3:0)-p.y*0.1-Math.abs(p.x+0.5-GW/2)*0.05;
+  P.sort((a,b)=>score(b)-score(a)); const id=it.id; PT18.sel=null; if(ptDo(it,s.from,{cell:P[0]})) ptFlash(id); else ptPaint(); }
+function ptRotate(){ const s=PT18.sel, it=ptItem(); if(!s||!it) return; const k=s.k||it.k; if(ptRots(k).length<2) return; try{ SFX.ui(); }catch(e){}
+  if(s.from!=='placed'){ s.r=ptNextRot(k,s.r); ptPaint(); return; }
+  const r=ptNextRot(k,it.r||0); let best=null; for(const p of ptPlacements(k,r,it)){ if(!p.first) continue; const d=Math.abs(p.x-it.x)+Math.abs(p.y-it.y); if(d<=3&&(!best||d<best.d)) best={p,d}; }
+  if(!best){ try{ SFX.no(); }catch(e){} ptSay(`<b>${ITEMS[k].n}</b> <em class="warn">NO ROOM TO TURN IT HERE</em>`); return; }
+  const id=it.id; if(ptDo(it,'placed',{cell:best.p})){ const n=S.placed.find(p=>p.id===id); PT18.sel=n?{from:'placed',id,k,r:n.r||0}:null; ptPaint(); } }
+function ptFlash(id){ ptPaint(); try{ const it=S.placed.find(p=>p.id===id), g=document.getElementById('grid'); if(!it||!g) return; const cs=gridCs;
+    for(const [x,y] of itemCells(it)){ const f=document.createElement('i'); f.className='pfl18'; f.style.cssText=`left:${x*cs}px;top:${y*cs}px;width:${cs}px;height:${cs}px`; g.appendChild(f); setTimeout(()=>f.remove(),520); } }catch(e){} }
+function ptSellVal(k){ return Math.floor((ITEMS[k].c||0)*0.6); }
+function ptAct(a){ const s=PT18.sel, it=ptItem(); if(!s||!it){ ptClear(); return; } const k=it.k;
+  if(a==='x'){ try{ SFX.ui(); }catch(e){} ptClear(); }
+  else if(a==='rot') ptRotate();
+  else if(a==='auto') ptAuto();
+  else if(a==='unfit'){ PT18.sel=null; ptDo(it,'placed',{}); }
+  else if(a==='info'){ PT18.info=1; try{ showPopup(s.from==='shop'?{k,id:-1}:it,s.from==='shop'?'stash':s.from); } finally { PT18.info=0; } }
+  else if(a==='sell'){ if(ITEMS[k].uniq) return; if(PT18.confirm!==1){ PT18.confirm=1; ptPaint(); clearTimeout(PT18.ct); PT18.ct=setTimeout(()=>{ if(PT18.confirm===1){ PT18.confirm=0; ptPaint(); } },2600); return; }
+    PT18.sel=null; PT18.confirm=0; ptDo(it,s.from,{sell:true}); }
+  else if(a==='buy'){ const o=document.querySelectorAll('#shop .offer')[s.idx], b=o&&o.querySelector('.buy'); if(b&&!b.disabled) b.click(); else { try{ SFX.no(); }catch(e){} } } }
+
+/* paint the current selection: glowing slots, outline, cards, the action row and the info line */
+function ptPaint(){ const Hn=document.getElementById('hangar'), g=document.getElementById('grid'); if(!Hn||!g) return;
+  if(Hn.classList.contains('fzOn')||screenName!=='hangar') PT18.sel=null;
+  let s=PT18.sel, it=ptItem();
+  if(s&&s.from==='shop'){ if(S.offers[s.idx]!==s.k){ const i=S.offers.indexOf(s.k); if(i<0){ s=PT18.sel=null; it=null; } else s.idx=i; } }
+  else if(s&&!it){ s=PT18.sel=null; }
+  g.querySelectorAll('.psel18').forEach(e=>e.remove()); for(const k in cellEls){ cellEls[k].classList.remove('can18'); cellEls[k].dataset.xy=k; }
+  g.classList.toggle('sel18',!!s); Hn.classList.toggle('sel18on',!!s);
+  document.querySelectorAll('#hgDock18 .pc18.on').forEach(e=>e.classList.remove('on'));
+  let strip=document.getElementById('hgSel18'); const act=Hn.querySelector(':scope > .actions');
+  if(!strip&&act){ strip=document.createElement('div'); strip.id='hgSel18'; act.appendChild(strip); strip.addEventListener('click',e=>{ const b=e.target.closest('button[data-a]'); if(b&&!b.disabled) ptAct(b.dataset.a); }); }
+  if(!s){ if(strip) strip.innerHTML=''; if(!drag){ g.classList.remove('dw','du','dwu'); } if(PT18.had){ PT18.had=0; try{ hint(''); }catch(e){} } return; }
+  PT18.had=1;
+  const k=it.k, D=ITEMS[k], z=D.zone, own=s.from!=='shop';
+  if(!drag){ g.classList.remove('dw','du','dwu'); g.classList.add(z==='W'?'dw':z==='U'?'du':'dwu'); }
+  const P=ptPlacements(k,s.r,s.from==='placed'?it:null), can=new Set(); for(const p of P) for(const c of itemCells(p)) can.add(c[0]+','+c[1]);
+  for(const key of can){ const el=cellEls[key]; if(el) el.classList.add('can18'); }
+  if(s.from==='placed'){ const cs=gridCs, cl=itemCells(it), has=(x,y)=>cl.some(c=>c[0]===x&&c[1]===y);
+    for(const [x,y] of cl){ const o=document.createElement('i'); o.className='psel18'; o.style.cssText=`left:${x*cs}px;top:${y*cs}px;width:${cs}px;height:${cs}px;border-width:${has(x,y-1)?0:3}px ${has(x+1,y)?0:3}px ${has(x,y+1)?0:3}px ${has(x-1,y)?0:3}px`; g.appendChild(o); } }
+  else { const list=s.from==='stash'?document.querySelectorAll('#stash .pc18'):document.querySelectorAll('#shop .offer.pc18'), i=s.from==='stash'?S.stash.indexOf(it):s.idx; if(list[i]) list[i].classList.add('on'); }
+  const canRot=ptRots(k).length>1, v=ptSellVal(k), price=D.c||0, short=price-S.coins;
+  if(strip){ const rot=`<button class="btn small" data-a="rot"${canRot?'':' disabled'}>${ptShape(k,s.from==='placed'?(it.r||0):s.r,7)}<span>TURN</span></button>`;
+    const mid=s.from==='stash'?`<button class="btn small primary" data-a="auto"${P.length?'':' disabled'}>AUTO FIT</button>`:s.from==='placed'?`<button class="btn small" data-a="unfit">UNFIT</button>`:`<button class="btn small gold" data-a="buy"${short>0?' disabled':''}>BUY ${price} ¢</button>`;
+    const sell=own?(D.uniq?`<button class="btn small" data-a="sell" disabled>JET GUN</button>`:`<button class="btn small sell18${PT18.confirm===1?' sure':''}" data-a="sell">${PT18.confirm===1?'SURE?':'SELL'}<small>+${v} ¢</small></button>`):'';
+    strip.innerHTML=rot+mid+sell+`<button class="btn small" data-a="info">INFO</button><button class="btn small x18" data-a="x" aria-label="Cancel">✕</button>`; }
+  const what=s.from==='shop'?(short>0?`<em class="warn">${price} ¢ · YOU NEED ${short} ¢ MORE</em>`:P.length?`<em>${price} ¢ · IT FITS THE GLOWING SLOTS</em>`:`<em class="warn">${price} ¢ · NO FREE SLOT FOR IT RIGHT NOW</em>`)
+    :!P.length?`<em class="warn">NO FREE SLOT FOR IT · UNFIT SOMETHING FIRST</em>`:s.from==='placed'?`<em>TAP A GLOWING SLOT TO MOVE IT</em>`:`<em>TAP A GLOWING SLOT TO FIT IT</em>`;
+  ptSay(`<b>${D.n}</b> ${D.d||''} ${what}`); }
+
+/* ---------- cards ---------- */
+function ptCard(el,k,r){ const D=ITEMS[k], w=isWeapon(k); el.classList.add('pc18','pc-'+(w?'w':'u'));
+  return `<span class="pcT">${w?'WEAPON':'UTILITY'}</span><img class="pcA" alt="" src="${art(k)}"><b class="pcN">${D.n}</b><span class="pcS">${ptShape(k,r||0,6)}<small>WT ${D.wt}</small></span>`; }
+function ptCards(){ const st=document.getElementById('stash'), sh=document.getElementById('shop'); if(!st||!sh) return;
+  const chips=st.querySelectorAll('.chip'); if(chips.length===S.stash.length) S.stash.forEach((it,i)=>{ const c=chips[i], s=PT18.sel; c.innerHTML=ptCard(c,it.k,s&&s.from==='stash'&&s.id===it.id?s.r:0); });
+  const em=st.querySelector('.empty'); if(em) em.textContent='No spare parts. Buy some in SHOP, or unfit a part from the jet.';
+  const em2=sh.querySelector('.empty'); if(em2) em2.textContent='The shop is empty. Press NEW STOCK for more parts.';
+  const offers=sh.querySelectorAll('.offer'); if(offers.length===S.offers.length) S.offers.forEach((k,i)=>{ const o=offers[i], b=o.querySelector('.buy'), D=ITEMS[k]; if(!b) return; const short=(D.c||0)-S.coins, room=ptPlacements(k,0,null).length>0;
+      b.remove(); o.innerHTML=ptCard(o,k,0)+(short>0?`<small class="pcW">NEED ${short} ¢ MORE</small>`:!room?`<small class="pcW amber">NO FREE SLOT NOW</small>`:''); if(/^\s*buy/i.test(b.textContent)) b.textContent='BUY '+(D.c||0)+' ¢'; o.appendChild(b); o.classList.toggle('poor18',short>0); });
+ }
+
+/* ---------- input ---------- */
+function ptTapStash(it){ const s=PT18.sel; try{ SFX.ui(); }catch(e){} if(s&&s.from==='stash'&&s.id===it.id){ ptClear(); return; } ptSel({from:'stash',id:it.id,k:it.k,r:0}); ptCards(); ptPaint(); }
+function ptLift(x,y){ const P=PT18.press; if(!P) return; clearTimeout(P.timer); PT18.press=null; if(drag||screenName!=='hangar'||!S.stash.includes(P.it)) return;
+  startDrag({preventDefault(){},stopPropagation(){},pointerId:P.pid,clientX:x,clientY:y,pointerType:P.type,currentTarget:P.card,target:P.card},P.it,'stash'); }
+function ptWire(){ const dock=document.getElementById('hgDock18'), bay=document.getElementById('hgBay18'), g=document.getElementById('grid'); if(!dock||!bay||!g||dock.dataset.pt) return; dock.dataset.pt='1'; dock.dataset.tab=HG18.tab||'s';
+  { const rr=document.getElementById('btnReroll'), tabs=dock.querySelector('.dkTabs'); if(rr&&tabs){ tabs.appendChild(rr); const m=/(\d[\d,]*)\s*¢/.exec(rr.textContent); rr.innerHTML='<span>NEW STOCK</span><small>'+(m?m[1]:'25')+' ¢</small>'; rr.setAttribute('aria-label','Restock the shop with new parts'); } }
+  dock.addEventListener('pointerdown',e=>{ const card=e.target.closest('#stash .chip'); if(!card) return; e.stopPropagation(); if(drag||screenName!=='hangar'||(e.button!==undefined&&e.button>0)) return;
+    const it=S.stash[[...card.parentNode.querySelectorAll('.chip')].indexOf(card)]; if(!it) return; if(PT18.press) clearTimeout(PT18.press.timer);
+    const x=e.clientX, y=e.clientY; PT18.press={it,card,x,y,pid:e.pointerId,type:e.pointerType||'mouse',timer:setTimeout(()=>{ if(PT18.press&&PT18.press.it===it){ try{ SFX.ui(); }catch(_){} ptLift(x,y); } },330)}; },true);
+  window.addEventListener('pointermove',e=>{ const P=PT18.press; if(!P||e.pointerId!==P.pid) return; const dx=e.clientX-P.x, dy=e.clientY-P.y;
+    if(P.type!=='touch'){ if(Math.hypot(dx,dy)>6) ptLift(e.clientX,e.clientY); return; }
+    if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)) ptLift(e.clientX,e.clientY); else if(Math.abs(dx)>12){ clearTimeout(P.timer); PT18.press=null; } },true);
+  window.addEventListener('pointerup',e=>{ const P=PT18.press; if(!P||e.pointerId!==P.pid) return; clearTimeout(P.timer); PT18.press=null; PT18.lastTap=performance.now(); ptTapStash(P.it); },true);
+  window.addEventListener('pointercancel',e=>{ const P=PT18.press; if(P&&e.pointerId===P.pid){ clearTimeout(P.timer); PT18.press=null; } },true);
+  /* a purchase: seen on the way down, because the game rebuilds the shop (and drops this button) while it handles the click */
+  dock.addEventListener('click',e=>{ const buy=e.target.closest('#shop .offer .buy');
+    if(buy){ const n0=S.stash.length, c0=S.coins; setTimeout(()=>{ if(S.stash.length===n0+1&&S.coins<c0){ const it=S.stash[S.stash.length-1]; PT18.sel={from:'stash',id:it.id,k:it.k,r:0}; ptCards(); ptPaint();
+          const P=ptPlacements(it.k,0,null).length; ptSay(`<b>${ITEMS[it.k].n}</b> BOUGHT. ${P?'<em>TAP A GLOWING SLOT TO FIT IT · IT IS ALSO IN MY PARTS</em>':'<em class="warn">NO FREE SLOT YET · IT IS IN MY PARTS</em>'}`); } },0); } },true);
+  dock.addEventListener('click',e=>{ if(e.target.closest('.buy')) return;
+    const of=e.target.closest('#shop .offer.pc18'); if(of){ const i=[...of.parentNode.querySelectorAll('.offer')].indexOf(of), k=S.offers[i]; if(!k) return; try{ SFX.ui(); }catch(_){}
+      const s=PT18.sel; if(s&&s.from==='shop'&&s.idx===i){ ptClear(); return; } ptSel({from:'shop',k,idx:i,r:0}); return; }
+    const chip=e.target.closest('#stash .chip'); if(chip&&performance.now()-PT18.lastTap>450){ const it=S.stash[[...chip.parentNode.querySelectorAll('.chip')].indexOf(chip)]; if(it) ptTapStash(it); } });
+  for(const id of ['stash','shop']){ const el=document.getElementById(id); if(el) el.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ el.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false}); }
+  g.addEventListener('click',e=>{ if(!PT18.sel) return; const c=e.target.closest('.cell'); if(!c||c.classList.contains('lock')||!c.dataset.xy) return; const [x,y]=c.dataset.xy.split(',').map(Number); ptPlaceAt(x,y); });
+  bay.addEventListener('click',e=>{ if(PT18.sel&&(e.target===bay||e.target===g||e.target.classList.contains('frame18'))) ptClear(); });
+  window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&PT18.sel&&screenName==='hangar'){ ptClear(); e.stopPropagation(); } },true); }
+
+/* a tap on a fitted part used to open the info box; now it picks the part up (Info is one of its buttons) */
+{ const _sp=showPopup; showPopup=function(it,from){ if(PT18.info||!(from==='placed'||from==='stash')||!it||it.id===undefined||!document.getElementById('hgDock18')) return _sp.apply(this,arguments);
+    const p=PT18.prev; PT18.prev=null; try{ SFX.ui(); }catch(e){} if(p&&p.from===from&&p.id===it.id){ ptClear(); return; } ptSel({from,id:it.id,k:it.k,r:it.r||0}); }; }
+{ const _sd=startDrag; startDrag=function(){ if(!PT18.syn){ PT18.prev=PT18.sel; PT18.sel=null; PT18.confirm=0; } return _sd.apply(this,arguments); }; }
+{ const _ed=endDrag; endDrag=function(){ const r=_ed.apply(this,arguments); PT18.prev=null; return r; }; }
+{ const _rh=renderHangar; renderHangar=function(){ const st=document.getElementById('stash'), sh=document.getElementById('shop'), a=st?st.scrollLeft:0, b=sh?sh.scrollLeft:0;
+    const r=_rh.apply(this,arguments);
+    try{ ptWire(); ptCards(); const s2=document.getElementById('stash'), h2=document.getElementById('shop'); if(s2) s2.scrollLeft=a; if(h2) h2.scrollLeft=b;
+      /* a part that just arrived (bought or unfitted) sits at the end of the shelf: bring it into view */
+      const n=(S.stash||[]).length; if(s2&&PT18.n!==undefined&&n>PT18.n&&!drag) s2.scrollLeft=s2.scrollWidth; if(!drag) PT18.n=n;
+      const T=document.querySelectorAll('#hgDock18 .dkTabs button'); if(T[0]&&T[0].firstChild.nodeType===3) T[0].firstChild.textContent='MY PARTS'; if(T[1]&&T[1].firstChild.nodeType===3) T[1].firstChild.textContent='SHOP';
+      if(!drag) ptPaint(); }catch(e){ console.warn('parts 18.1',e); }
+    return r; }; }
+{ const _oh=openHangar; openHangar=function(){ PT18.sel=null; const r=_oh.apply(this,arguments); try{ if(!(S.stash||[]).length&&(S.offers||[]).length) hgTab18('d'); }catch(e){} return r; }; }
+{ const _ht=hgTab18; hgTab18=function(t){ const r=_ht.apply(this,arguments); try{ const d=document.getElementById('hgDock18'); if(d) d.dataset.tab=t; const s=PT18.sel; if(t==='s'&&s&&s.from==='stash'){ const c=document.querySelectorAll('#stash .pc18')[S.stash.findIndex(i=>i.id===s.id)]; if(c&&c.scrollIntoView) c.scrollIntoView({block:'nearest',inline:'center'}); } if(s&&s.from==='shop'&&t==='s') ptClear(); }catch(e){} return r; }; }
+
+{ const st=document.createElement('style'); st.id='pt181'; st.textContent=`
+html body #wrap #hangar.h18 > .actions{ position:relative !important; }
+html body #wrap #hangar.h18 > .actions > #hgSel18{ position:absolute !important; left:0; right:0; top:0; bottom:0; z-index:7; display:flex !important; gap:5px; padding:0 !important; margin:0 !important; max-height:none !important; background:#070c22; overflow:visible !important; }
+html body #wrap #hangar.h18:not(.sel18on) > .actions > #hgSel18, html body #wrap #hangar.h18.drag18 > .actions > #hgSel18, html body #wrap #hangar.h18.fzOn > .actions > #hgSel18{ display:none !important; }
+html body #wrap #hangar.h18 #hgSel18 .btn{ flex:1 1 0 !important; min-width:0 !important; min-height:46px !important; margin:0 !important; padding:2px 4px !important; font-size:11px !important; line-height:1.1 !important; letter-spacing:.5px !important; display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:2px; white-space:nowrap; }
+html body #wrap #hangar.h18 #hgSel18 .btn[data-a="rot"]{ flex-direction:row; gap:6px; }
+html body #wrap #hangar.h18 #hgSel18 .btn[data-a="auto"], html body #wrap #hangar.h18 #hgSel18 .btn[data-a="buy"]{ flex:1.35 1 0 !important; }
+html body #wrap #hangar.h18 #hgSel18 .btn.x18{ flex:0 0 42px !important; font-size:15px !important; border-image:none !important; border:0 !important; background:#141a52 !important; box-shadow:inset 0 0 0 2px #5a68c8,inset 0 -3px 0 2px rgba(0,0,0,.35) !important; color:#cfd6ff !important; }
+html body #wrap #hangar.h18 #hgSel18 .btn small{ font-size:8px; opacity:.95; }
+html body #wrap #hangar.h18 #hgSel18 .btn:disabled{ opacity:.4; }
+html body #wrap #hangar.h18 #hgSel18 .btn.sell18{ color:#ffd6d0 !important; } html body #wrap #hangar.h18 #hgSel18 .btn.sell18.sure{ filter:hue-rotate(140deg) saturate(1.6) brightness(1.1); animation:pt18blink .5s steps(2) infinite; }
+html body #wrap #hangar.h18 #hgSel18 .btn.nudge18{ animation:pt18nudge .45s steps(4) 1; }
+@keyframes pt18blink{ 50%{ opacity:.7; } } @keyframes pt18nudge{ 25%{ transform:translateX(-4px); } 75%{ transform:translateX(4px); } }
+/* glowing slots and the selected part */
+html body #wrap #hangar.h18 #grid.sel18 .cell:not(.can18):not(.lock){ opacity:.3; }
+html body #wrap #hangar.h18 #grid.sel18 .cell.can18:not(.lock){ opacity:1 !important; background:rgba(255,220,90,.2) !important; box-shadow:inset 0 0 0 2px #ffd84a,0 0 8px rgba(255,216,74,.5) !important; cursor:pointer; z-index:1; }
+html body #wrap #hangar.h18 #grid.sel18 .cell.can18::before{ content:''; position:absolute; inset:0; box-shadow:inset 0 0 0 2px #fff6c0; animation:pt18glow .9s steps(2) infinite; pointer-events:none; }
+@keyframes pt18glow{ 0%{ opacity:0; } 50%{ opacity:1; } 100%{ opacity:0; } }
+#grid .psel18{ position:absolute; box-sizing:border-box; border:0 solid #ffffff; pointer-events:none; z-index:6; filter:drop-shadow(0 0 3px #ffd84a); animation:pt18blink .7s steps(2) infinite; }
+#grid .pfl18{ position:absolute; background:#fff; pointer-events:none; z-index:8; animation:pt18flash .5s ease-out forwards; }
+@keyframes pt18flash{ 0%{ opacity:.85; } 100%{ opacity:0; } }
+/* info line */
+html body #wrap #hangar.h18 #hgHint{ max-height:44px !important; padding:3px 8px !important; background:linear-gradient(180deg,rgba(6,9,24,0),rgba(6,9,24,.82) 30%) ; }
+html body #wrap #hangar.h18 #hgHint b{ color:#ffcf3a; font-weight:400; } html body #wrap #hangar.h18 #hgHint em{ display:block; font-style:normal; color:#7dfaff; } html body #wrap #hangar.h18 #hgHint em.warn{ color:#ffb08a; }
+/* shelves of cards */
+#hgDock18 .dkPane{ position:relative; padding:6px 0 4px 6px; overflow:hidden; }
+#hgDock18 .dkPane.on, #hgDock18 .dkPane[data-t="s"].on{ display:flex; overflow:hidden; }
+#hgDock18 .dkPane::after{ content:''; position:absolute; right:0; top:0; bottom:0; width:16px; background:linear-gradient(90deg,rgba(8,11,30,0),rgba(8,11,30,.92)); pointer-events:none; z-index:3; }
+html body #wrap #hangar.h18 #hgDock18 .rowStash, html body #wrap #hangar.h18 #hgDock18 .rowShop{ height:100% !important; width:100% !important; display:flex !important; flex-direction:column !important; min-height:0; flex:1 1 auto; }
+html body #wrap #hangar.h18 #hgDock18 .rowShop > h3{ display:none !important; }
+html body #wrap #hangar.h18 #hgDock18 #stashWrap{ flex:1 1 0; min-height:0; display:block !important; }
+html body #wrap #hangar.h18 #hgDock18 #stashRail{ display:none !important; }
+html body #wrap #hangar.h18 #hgDock18 #stash, html body #wrap #hangar.h18 #hgDock18 #shop{ display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:stretch !important; gap:6px !important; height:100% !important; max-height:none !important; min-height:0 !important; overflow-x:auto !important; overflow-y:hidden !important; padding:0 18px 2px 0 !important; margin:0 !important; touch-action:pan-x !important; -webkit-overflow-scrolling:touch; scrollbar-width:none; flex:1 1 0; box-sizing:border-box; }
+html body #wrap #hangar.h18 #hgDock18 #stash::-webkit-scrollbar, html body #wrap #hangar.h18 #hgDock18 #shop::-webkit-scrollbar{ display:none; }
+html body #wrap #hangar.h18 #hgDock18 .pc18{ flex:0 0 104px !important; width:104px !important; min-width:0 !important; height:auto !important; min-height:0 !important; max-height:none !important; margin:0 !important; padding:5px 5px 5px !important; box-sizing:border-box !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:flex-start !important; gap:3px !important; position:relative !important; text-align:center !important; white-space:normal !important; overflow:hidden !important; cursor:pointer;
+  background:#0e1444 !important; border:0 !important; border-image:none !important; color:#eaf1ff !important; font-size:10px !important; letter-spacing:0 !important; touch-action:pan-x !important; transition:transform .1s ease-out; image-rendering:auto; grid-template-columns:none !important; }
+html body #wrap #hangar.h18 #hgDock18 .pc18.pc-w{ box-shadow:inset 0 0 0 2px #ff7a5c,inset 0 -4px 0 2px rgba(0,0,0,.3) !important; } html body #wrap #hangar.h18 #hgDock18 .pc18.pc-u{ box-shadow:inset 0 0 0 2px #46f096,inset 0 -4px 0 2px rgba(0,0,0,.3) !important; }
+html body #wrap #hangar.h18 #hgDock18 .pc18.on{ background:#27307a !important; box-shadow:inset 0 0 0 3px #ffd84a,0 0 10px rgba(255,216,74,.6) !important; }
+html body #wrap #hangar.h18 #hgDock18 .pc18 .pcT{ align-self:stretch; font-size:8px; letter-spacing:1px; line-height:1; padding:2px 0; color:#04061a; flex:0 0 auto; }
+html body #wrap #hangar.h18 #hgDock18 .pc18.pc-w .pcT{ background:#ff7a5c; } html body #wrap #hangar.h18 #hgDock18 .pc18.pc-u .pcT{ background:#46f096; }
+html body #wrap #hangar.h18 #hgDock18 .pc18 .pcA{ flex:1 1 30px; min-height:22px; max-height:74px; width:auto !important; height:auto !important; max-width:92%; object-fit:contain; margin:0 !important; image-rendering:pixelated; pointer-events:none; filter:drop-shadow(0 2px 0 rgba(0,0,0,.5)); }
+html body #wrap #hangar.h18 #hgDock18 .pc18 .pcN{ flex:0 0 auto; font-weight:400; font-size:11px; line-height:1.15; max-height:2.3em; overflow:hidden; color:#fff; }
+html body #wrap #hangar.h18 #hgDock18 .pc18 .pcS{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:6px; min-height:14px; font-size:8px; color:#9ba7da; }
+html body #wrap #hangar.h18 #hgDock18 .pc18 .pcS small{ font-size:8px; }
+html body #wrap #hangar.h18 #hgDock18 .pc18 .pcW{ flex:0 0 auto; font-size:8px; line-height:1.1; color:#ff9a8a; } html body #wrap #hangar.h18 #hgDock18 .pc18 .pcW.amber{ color:#ffcf6a; }
+html body #wrap #hangar.h18 #hgDock18 .offer.pc18{ flex-basis:112px !important; width:112px !important; }
+html body #wrap #hangar.h18 #hgDock18 .offer.pc18 .buy{ flex:0 0 auto; width:100% !important; min-width:0 !important; min-height:38px !important; margin:1px 0 0 !important; padding:4px 0 !important; font-size:11px !important; letter-spacing:0 !important; white-space:nowrap; float:none !important; }
+html body #wrap #hangar.h18 #hgDock18 .offer.pc18.poor18 .pcA{ filter:grayscale(.6) brightness(.8); }
+html body #wrap #hangar.h18 #hgDock18 .dkTabs #btnReroll{ display:none !important; flex:0 0 92px !important; width:92px !important; min-width:0 !important; min-height:36px !important; max-height:36px; margin:1px 0 0 !important; padding:0 !important; float:none !important; font-size:8px !important; line-height:1.15 !important; letter-spacing:0 !important; white-space:nowrap !important; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+html body #wrap #hangar.h18 #hgDock18 .dkTabs #btnReroll small{ font-size:10px; color:#ffe9a0; }
+html body #wrap #hangar.h18 #hgDock18[data-tab="d"] .dkTabs #btnReroll{ display:flex !important; }
+#hgDock18 .dkTabs button{ min-width:0; white-space:nowrap; overflow:hidden; }
+#hgDock18[data-tab="d"] .dkTabs button{ font-size:12px; letter-spacing:1px; }
+html body #wrap #hangar.h18 #hgDock18 .empty{ align-self:center; font-size:11px; line-height:1.5; padding:0 10px; color:#9ba7da; white-space:normal; }
+@media (max-height:700px){ html body #wrap #hangar.h18 #hgDock18 .offer.pc18 .pcT, html body #wrap #hangar.h18 #hgDock18 .offer.pc18 .pcS{ display:none !important; } html body #wrap #hangar.h18 #hgDock18 .offer.pc18 .buy{ min-height:32px !important; }
+  html body #wrap #hangar.h18 #hgDock18 .pc18 .pcN{ max-height:1.15em; white-space:nowrap; text-overflow:ellipsis; max-width:100%; } html body #wrap #hangar.h18 #hgDock18 .pc18{ gap:2px !important; padding:4px !important; } }
+`; document.head.appendChild(st); }
+/* ---------- How to play: say that parts can be tapped into place, and name the A-4's bomb ---------- */
+try{ for(const t of TUT){
+  if(t[0]==='Fit your jet'&&!/glowing/i.test(t[1])) t[1]+='<br><b>Tap a part</b>, then a <b>glowing slot</b>. Or drag it.';
+  if(t[0]==='Bomb'&&!/A-4SU/.test(t[1])) t[1]=t[1].replace('F-15SG: air raid ·','F-15SG: air raid · A-4SU: bomb stick ·'); } }catch(e){}
 
 </script>
 </body>
