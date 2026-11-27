@@ -2,7 +2,9 @@
 
 A 16-bit arcade shoot-'em-up: fly RSAF jets through 10 sorties over Singapore and defend the Lion City.
 
-**Play in your browser:** https://sspandayang-star.github.io/Lion-Strike/
+Four jets to fly: the F-15SG, the A-4SU Super Skyhawk (opens after sortie 2), the F-16C/D+ and the F-35A.
+
+**Play in your browser:** https://inthemightyjungle.github.io/Lion-Strike/
 
 No sign-in and no download. It works on phones, tablets and computers.
 
@@ -16,7 +18,7 @@ It then launches full-screen like an app, works offline after the first visit, a
 ## Boss rush
 From the main menu, **Boss rush** sends you against all ten bosses back to back: **Normal** (sortie 1–10 strength), **Hard** (11–20) or **Impossible** (21–30). Hits carry over from boss to boss and the clock runs throughout. Your campaign is not affected.
 
-- **Ranked:** everyone flies the same kit (the jet's own gun at full power, a Missile Rack and 4 bombs for every boss, no hangar parts or jet upgrades) with any of the three jets. Your best run on each difficulty goes on the online leaderboard: most targets first, then the fastest time.
+- **Ranked:** everyone flies the same kit (the jet's own gun at full power, a Missile Rack and 4 bombs for every boss, no hangar parts or jet upgrades) with the F-15SG, F-16 or F-35A. Your best run on each difficulty goes on the online leaderboard: most targets first, then the fastest time.
 - **Your loadout:** your own campaign jet and hangar parts, upgrades included. Not ranked.
 
 ## Controls
