@@ -1341,11 +1341,11 @@ const BGGEN={
  sky(g,R){ ocean(g,R,'#0a2238','#11385a',.5); g.fillStyle='rgba(180,200,230,.18)'; g.fillRect(0,0,W,BT); for(let i=0;i<46;i++){ const s=cloudSpr(i%6), x=R()*W, y=R()*BT, k=0.7+R()*0.9, a=0.55+R()*0.4; wrapY(y,80*k,d=>{ g.globalAlpha=a; g.drawImage(s.img,x-s.w*k/2,y+d-s.h*k/2,s.w*k,s.h*k); g.globalAlpha=1; }); } },
  jungle(g,R){ landBase(g,R,'#233f20',1500); const rx=y=>W*0.55+Math.sin(y/BT*TAU*2)*70+Math.sin(y/BT*TAU*3+1)*35;
    const river=(w,col)=>{ g.strokeStyle=col; g.lineWidth=w; g.beginPath(); for(let y=-20;y<=BT+20;y+=6) y<0?g.moveTo(rx(y),y):g.lineTo(rx(y),y); g.stroke(); };
-   river(46,'#5a4a30'); river(34,'#3c5a52'); river(22,'#46685f'); g.save(); g.globalAlpha=.25; river(6,'#9fc0b0'); g.restore();
-   const clear=[]; for(let i=0;i<5;i++){ const y=R()*BT, x=rx(y)+(R()<0.5?-1:1)*(70+R()*40); if(x>20&&x<W-20) clear.push([x,y]); }
+   river(92,'#5a4a30'); river(68,'#3c5a52'); river(44,'#46685f'); g.save(); g.globalAlpha=.25; river(12,'#9fc0b0'); g.restore();
+   const clear=[]; for(let i=0;i<5;i++){ const y=R()*BT, x=rx(y)+(R()<0.5?-1:1)*(100+R()*40); if(x>20&&x<W-20) clear.push([x,y]); }
    for(const [x,y] of clear) wrapY(y,40,d=>{ g.fillStyle='#6b5a3a'; g.beginPath(); g.ellipse(x,y+d,34,24,0,0,TAU); g.fill(); for(let k=0;k<4;k++) block(g,x-18+k*9,y+d-6+(k%2)*8,7,6,1.6,'#8a6a42'); });
    const PAL=['#1f4a1c','#255521','#2d6127','#1b3f18','#34702c','#28561f','#3e7a33'];
-   for(let i=0;i<3600;i++){ const y=R()*BT, x=R()*W, r=4+R()*7, c=R(); if(Math.abs(x-rx(y))<24+r) continue; if(clear.some(([cx,cy])=>Math.hypot(cx-x,cy-y)<38)) continue; wrapY(y,r*2,d=>tree(g,x,y+d,r,c,PAL)); } },
+   for(let i=0;i<3600;i++){ const y=R()*BT, x=R()*W, r=4+R()*7, c=R(); if(Math.abs(x-rx(y))<48+r) continue; if(clear.some(([cx,cy])=>Math.hypot(cx-x,cy-y)<38)) continue; wrapY(y,r*2,d=>tree(g,x,y+d,r,c,PAL)); } },
  night(g,R){ ocean(g,R,'#040b16','#0a1a2e',.55); for(let i=0;i<500;i++){ const x=R()*W,y=R()*BT; g.fillStyle='rgba(90,200,255,'+(0.05+R()*0.12)+')'; g.fillRect(x,y,1.2,1.2); }
    island(g,R,W*0.12,300,70,{land:'#16241a',sand:'#3b3a30',noReef:true,pal:['#0f1c12','#132416','#182c1b']});
    for(let i=0;i<24;i++){ const a=R()*TAU, q=R()*50; const x=W*0.12+Math.cos(a)*q, y=300+Math.sin(a)*q*0.8; g.fillStyle=rgr(g,x,y,5,['rgba(255,220,140,.9)','rgba(255,200,120,0)']); g.fillRect(x-5,y-5,10,10); }
@@ -1721,7 +1721,7 @@ const exFort=y=>44+Math.sin(y/BT*TAU)*16+Math.sin(y/BT*TAU*4)*6, fxFort=y=>W-40-
 function onIsland(x,y){ for(const s of (BG.isl||[])){ for(const d of [0,BT,-BT]){ const dx=x-s.x, dy=(y+d-s.y)/s.sq, r=Math.hypot(dx,dy); if(r>s.rad*1.5) continue; if(r<s.rf(Math.atan2(dy,dx))*1.02) return true; } } return false; }
 const LANDF={
   coast:(x,y)=>onIsland(x,y), strait:(x,y)=>x<cxStrait(y)+4||onIsland(x,y), airfield:()=>true, ocean:()=>false, farocean:()=>false,
-  jungle:(x,y)=>Math.abs(x-rxJungle(y))>13, night:(x,y)=>onIsland(x,y), fortress:(x,y)=>x>exFort(y)&&x<fxFort(y), storm:()=>false,
+  jungle:(x,y)=>Math.abs(x-rxJungle(y))>30, night:(x,y)=>onIsland(x,y), fortress:(x,y)=>x>exFort(y)&&x<fxFort(y), storm:()=>false,
   city:(x,y)=>!(y>420+Math.sin(x*0.03)*10+4&&y<640+Math.sin(x*0.025+1)*12-4), harbour:x=>x<52 };
 function surfAt(x,sy){ const f=LANDF[BG.biome]; if(!f||!BG.tile) return 'air'; const ty=(((BT-BG.off+sy)%BT)+BT)%BT; return f(x,ty)?'land':'sea'; }
 function surfOK(dom,x,y,m){ return surfAt(x,y)===dom&&surfAt(x-m,y)===dom&&surfAt(x+m,y)===dom; }
@@ -13176,7 +13176,7 @@ function kMines(b,n){ b.mineF=1.4; for(let i=0;i<n;i++) later(0.2+i*0.24,()=>{ i
 function kMineLob(b,n){ for(let i=0;i<n;i++){ const tx=rnd(40,W-40), ty=rnd(H*0.34,H*0.72); later(i*0.18,()=>{ if(!bAlive(b)) return; marker(tx,ty,0.95); const [sx,sy]=kp(b,KE.gunF); G.fx.push({x:sx,y:sy,vx:(tx-sx)/0.95,vy:(ty-sy)/0.95,life:0.95,t:0,col:'#9fb4c8',r:3}); mflash(sx,sy,aimedAt(sx,sy),6); });
     later(i*0.18+0.95,()=>{ if(!bAlive(b)) return; const e=enemy('mine',tx,ty,{dom:'sea'}); G.fx.push({x:tx,y:ty,vx:0,vy:SCROLL,life:0.45,t:0,ring:true,size:16,col:'rgba(220,240,255,.9)'}); for(let k=0;k<6;k++) G.fx.push({x:tx,y:ty,vx:rnd(-60,60),vy:rnd(-80,-20),life:0.4,t:0,col:'#d8eeff',r:1.6,spark:true}); }); } }
 function kSideMsl(b,lv){ const y=clamp(G.p.y+rnd(-24,24),H*0.36,H-70); hazard({x1:-10,y1:y,x2:W+10,y2:y,warm:0.85,dur:0.85,w:0,col:'#ff6a3d'}); showMsg('WARNING · MISSILES FROM THE FLANKS',0.9);
-  later(0.85,()=>{ for(const s of [-1,1]) for(let i=0;i<2+lv;i++) later(i*0.2,()=>{ if(!bAlive(b)) return; const x=s<0?-14:W+14, yy=y+(i-(1+lv)/2)*15; ebullet(x,yy,s<0?240:-240,0,6,C.orange,{home:0.9,spd:(210+lv*20)*bs(),rocket:true}); mflash(s<0?4:W-4,yy,s<0?0:Math.PI,8); }); }); }
+  later(0.85,()=>{ for(const s of [-1,1]) for(let i=0;i<2+lv;i++) later(i*0.2,()=>{ if(!bAlive(b)) return; const x=s<0?-14:W+14, yy=y+(i-(1+lv)/2)*15; ebullet(x,yy,s<0?240:-240,0,6,C.orange,{home:2.4,spd:(195+lv*15)*bs(),rocket:true}); mflash(s<0?4:W-4,yy,s<0?0:Math.PI,8); }); }); }
 BOSSES[1].phases=[
  [{dur:3.2,tick:(b,dt)=>{ every(b,dt,0.9,()=>kGun(b,3,0.5,150)); kCiws(b,dt,'cw1',KE.ciwsA,0); }},
   {dur:3.2,start:b=>kMines(b,4),tick:(b,dt)=>every(b,dt,1.5,()=>kVLS(b,KE.vlsF,2))},
@@ -16127,7 +16127,7 @@ medalList=function(){ const o=$('#medals'), L=o.querySelector('.md-list'); L.inn
 
 
 const STATS_URL = 'https://script.google.com/macros/s/AKfycbwK4DQn5O3K7aPopEUSjBd9EECoEk4O27cbckF1tdwY0gPviqfzzQVtvoqcuXYPYwEE/exec';
-const STATS_VER = '18.1';
+const STATS_VER = '18.2';
 window.ST17 = (() => {
   const href = location.href;
   const isApk = /^file:\/\/\/android_asset\//.test(href);
@@ -17518,7 +17518,7 @@ PLANE_ORDER.splice(1,0,'a4');                                        /* F-15SG �
 /* ranked Boss Rush keeps the three original jets until the leaderboard script accepts 'a4' (LBJETS is left as it is) */
 
 /* existing saves that are already past sortie 2 get the jet straight away */
-function a4Grant(){ try{ if(S&&S.started&&S.level>2&&unlockJet('a4')) JU.pending='a4'; }catch(e){} }
+function a4Grant(){}
 { const _ld=load; load=function(){ const r=_ld.apply(this,arguments); a4Grant(); return r; }; }
 a4Grant();
 { const _oh=openHangar; openHangar=function(){ const r=_oh.apply(this,arguments); try{ if(JU.pending) setTimeout(juMaybe,900); }catch(e){} return r; }; }
@@ -18015,6 +18015,316 @@ html body #wrap #hangar.h18 #hgDock18 .empty{ align-self:center; font-size:11px;
 try{ for(const t of TUT){
   if(t[0]==='Fit your jet'&&!/glowing/i.test(t[1])) t[1]+='<br><b>Tap a part</b>, then a <b>glowing slot</b>. Or drag it.';
   if(t[0]==='Bomb'&&!/A-4SU/.test(t[1])) t[1]=t[1].replace('F-15SG: air raid ·','F-15SG: air raid · A-4SU: bomb stick ·'); } }catch(e){}
+
+</script>
+<script>
+/* =====================================================================
+   V18.2
+   · hangar: no navy box behind the jets; the jet's name sits at the top
+     right of the bay (tap it for stats and upgrades); change jet with the
+     ◀ ▶ arrows or a sideways swipe (locked jets show how to get them);
+     the Switch-jet button is gone; two saved loadouts per jet (SAVES);
+     uniform action buttons; bigger, clearer MY PARTS / SHOP tabs;
+     right-click turns the part you are holding (PC)
+   · A-4SU: opens after finishing the campaign with the F-16; fastest jet;
+     Twin ADEN at a very high rate, +40% damage to ground and sea; its bomb
+     is a 3 s gun run (untouchable, 10x fire rate, double-size shells);
+     5 utility slots at the tail, the rest are weapon slots
+   · F-16: the slot under the main gun is a weapon slot
+   · F-15 Twin Heavy Cannon fires plasma bolts instead of brass shells;
+     Missile Rack missiles have smaller fins; every jet's gunfire is drawn
+     under the jet
+   · AA gun emplacements, flak towers and hardened bunkers are 50% bigger
+     and fixed to the ground; the Croc river monitor travels down a river
+     twice as wide; Kris's flank missiles home in; the carrier's weapons
+     sit on the carrier's own mounts and show damage; Ghost has 40% less HP
+   ===================================================================== */
+
+/* ---------------- shared ---------------- */
+const V182={};
+const ICN19={
+  save:['#######.','#oo##oo#','#oo##oo#','#oooooo#','########','#......#','#.####.#','########'],
+  fuse:['#.....#','##...##','.##.##.','..###..','...#...','..###..','...#...'],
+  unfit:['...#...','...#...','.#.#.#.','..###..','...#...','.......','#######'],
+  coin:['..###..','.#ooo#.','#oo#oo#','#o###o#','#oo#oo#','.#ooo#.','..###..'],
+  crate:['#######','#o#o#o#','#######','#o#o#o#','#######','#o#o#o#','#######'],
+  cart:['#......','.#.....','.######','.#oooo#','.######','..#..#.','.......'],
+  left:['...#','..##','.###','####','.###','..##','...#'],
+  right:['#...','##..','###.','####','###.','##..','#...'],
+  restock:['..###..','.#...#.','#.....#','#...###','#....#.','.#...#.','..###..'] };
+const ic19=(k,col)=>pxIcon(ICN19[k],col);
+
+/* ================= 1 · hangar ================= */
+const HG19={view:null, dir:0, swiped:0, sw:null, pre:{}};
+/* the cell size a jet gets in the bay (same rule as hgCs18, for any jet) */
+function csFor19(id){ const bay=document.getElementById('hgBay18'); if(!bay||!bay.clientHeight) return gridCs; const J=JETS[id], F=HG18.fit[id]; if(!J||!F) return gridCs;
+  let last=0; PLANES[id].mask.forEach((r,y)=>{ if(/[^.]/.test(r)) last=y; }); const top=Math.min(0,F[1]-HG18.pad/F[0]), bot=Math.max(last+1,F[1]+(J.len+HG18.pad)/F[0]);
+  return Math.max(20,Math.min(46,Math.floor((bay.clientWidth-4)/GW),Math.floor((bay.clientHeight-14)/(bot-top)))); }
+function hgCycle19(d){ if(drag||screenName!=='hangar') return; const L=PLANE_ORDER, cur=HG19.view||curPlane().id; let i=L.indexOf(cur); i=(i+d+L.length)%L.length; const id=L[i];
+  try{ SFX.ui(); }catch(e){} HG19.dir=d; try{ ptClear(); }catch(e){} const sv=document.getElementById('hgSaves19'); if(sv) sv.remove();
+  if(jetOpen(id)){ HG19.view=null; if(id!==curPlane().id) switchJet(id); else renderHangar(); } else { HG19.view=id; renderHangar(); } }
+function hgName19(){ const bay=document.getElementById('hgBay18'); if(!bay) return; let n=document.getElementById('hgName19');
+  if(!n){ n=document.createElement('button'); n.id='hgName19'; n.type='button'; n.setAttribute('aria-label','Jet details and upgrades'); bay.appendChild(n);
+    n.onclick=()=>{ if(drag) return; try{ SFX.ui(); }catch(e){} const v=HG19.view; HG19.view=null; openPlaneSelect(id=>switchJet(id),'switch'); if(v){ try{ psGoTo(PLANE_ORDER.indexOf(v)); }catch(e){} } }; }
+  const id=HG19.view||curPlane().id, P=PLANES[id], lk=!jetOpen(id); let badge='';
+  try{ if(!lk&&specOpen()){ const nx=specNext(id); badge=`<em class="${nx===null||S.coins<nx?'dim':''}">${nx===null?'MAX':'UPGRADE'}</em>`; } }catch(e){}
+  n.innerHTML=`<b>${P.name}</b><small>${lk?'LOCKED':P.role.toUpperCase()}</small><i>STATS ›</i>${badge}`; n.classList.toggle('lk',lk);
+  for(const [k,d] of [['hgPrev19',-1],['hgNext19',1]]){ let a=document.getElementById(k); if(!a){ a=document.createElement('button'); a.id=k; a.type='button'; a.className='hgArrow19'; a.setAttribute('aria-label',d<0?'Previous jet':'Next jet'); a.innerHTML='<i></i>'; a.onclick=e=>{ e.stopPropagation(); hgCycle19(d); }; bay.appendChild(a); } } }
+function hgLockView19(){ const bay=document.getElementById('hgBay18'), Hn=document.getElementById('hangar'); if(!bay||!Hn) return; const id=HG19.view;
+  Hn.classList.toggle('lock19',!!id); let L=document.getElementById('hgLock19'); if(!id){ if(L) L.remove(); bay.querySelectorAll('canvas.lockplate19').forEach(c=>c.remove()); return; }
+  if(!L){ L=document.createElement('div'); L.id='hgLock19'; bay.appendChild(L); }
+  const P=PLANES[id], f35=id==='f35', how=id==='a4'?'Finish the campaign flying the F-16':f35?`Buy it for ${F35_PRICE.toLocaleString()} ¢`:`Beat the Sortie ${P.unlock} boss`;
+  L.innerHTML=`<div class="lk-ic"></div><b>${P.full}</b><span>${how.toUpperCase()}</span>${f35?`<button type="button" class="btn small gold"${S.coins<F35_PRICE?' disabled':''}>BUY ${F35_PRICE.toLocaleString()} ¢</button>`:''}<small>◀ ▶ OR SWIPE FOR ANOTHER JET</small>`;
+  const bb=L.querySelector('button'); if(bb) bb.onclick=()=>{ if(buyF35()){ HG19.view=null; switchJet('f35'); setTimeout(()=>{ try{ toast('F-35A Lightning II bought'); }catch(e){} },300); } else { try{ toast(`You need ${(F35_PRICE-S.coins).toLocaleString()} ¢ more`); }catch(e){} } };
+  const cs=csFor19(id), key=id+'@'+cs, put=Pl=>{ if(!Pl||HG19.view!==id) return; bay.querySelectorAll('canvas.lockplate19').forEach(c=>c.remove()); const c=document.createElement('canvas'); c.className='lockplate19'; c.width=Pl.c.width; c.height=Pl.c.height; c.getContext('2d').drawImage(Pl.c,0,0);
+      c.style.cssText=`width:${Pl.w}px;height:${Pl.h}px;left:${(bay.clientWidth-Pl.w)/2}px;top:${(bay.clientHeight-Pl.h)/2}px`; bay.insertBefore(c,bay.firstChild); };
+  if(HG18.cache[key]) put(HG18.cache[key]); else setTimeout(()=>{ let Pl=null; try{ Pl=jkPlate18(id,cs); }catch(e){} put(Pl); },20); }
+/* plates for the neighbouring jets are rendered while the hangar is idle, so the arrows feel instant */
+function hgPrerender19(){ const L=PLANE_ORDER, i=L.indexOf(curPlane().id), list=[L[(i+1)%L.length],L[(i+L.length-1)%L.length]];
+  let k=0; const idle=f=>(window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,200));
+  const step=()=>{ if(screenName!=='hangar'||k>=list.length) return; if(drag||HG19.sw||(PT18&&PT18.press)||performance.now()-(HG19.lastIn||0)<1500){ setTimeout(()=>idle(step),600); return; } const id=list[k++], cs=csFor19(id); if(!HG18.cache[id+'@'+cs]&&!HG19.pre[id+'@'+cs]){ HG19.pre[id+'@'+cs]=1; try{ const keep=Object.assign({},HG18.cache); jkPlate18(id,cs); for(const q in keep) if(!HG18.cache[q]) HG18.cache[q]=keep[q]; }catch(e){} } setTimeout(()=>idle(step),300); };
+  setTimeout(()=>idle(step),1500); }
+window.addEventListener('pointerdown',()=>{ HG19.lastIn=performance.now(); },true);
+/* jkPlate18 drops older plates of the same jet; keep the cache small but allow one per jet */
+
+/* ---------- saved loadouts: two per jet, kept in the campaign save ---------- */
+function lo19(){ if(!S.lo19) S.lo19={}; const id=curPlane().id; if(!S.lo19[id]) S.lo19[id]=[null,null]; return S.lo19[id]; }
+function lo19Save(i){ const L=lo19(), idx=new Map(S.placed.map((p,j)=>[p.id,j]));
+  L[i]={t:Date.now(),parts:S.placed.map(p=>({id:p.id,k:p.k,x:p.x,y:p.y,r:p.r||0})),fus:(S.fusions||[]).filter(f=>idx.has(f.a)&&idx.has(f.b)).map(f=>({a:idx.get(f.a),b:idx.get(f.b),dir:f.dir||0}))};
+  save(); try{ SFX.merge(); }catch(e){} toast(`Saved to slot ${i+1}`); lo19Panel(true); }
+function lo19Load(i){ const L=lo19()[i]; if(!L) return; try{ ptClear(); }catch(e){}
+  for(const p of S.placed) S.stash.push({id:p.id,k:p.k}); S.placed=[]; S.fusions=[]; const map={}; let miss=0;
+  L.parts.forEach((q,j)=>{ let n=S.stash.findIndex(it=>it.id===q.id&&it.k===q.k); if(n<0) n=S.stash.findIndex(it=>it.k===q.k); if(n<0||!ITEMS[q.k]){ miss++; return; }
+    const it=S.stash[n], c={k:q.k,x:q.x,y:q.y,r:q.r||0}; if(!fits(c,null)){ miss++; return; } S.stash.splice(n,1); it.x=q.x; it.y=q.y; it.r=q.r||0; S.placed.push(it); map[j]=it.id; });
+  for(const f of L.fus||[]) if(map[f.a]!==undefined&&map[f.b]!==undefined) S.fusions.push({a:map[f.a],b:map[f.b],dir:f.dir||0});
+  try{ ensureUniqueGun(); }catch(e){} save(); try{ SFX.pick(); }catch(e){} const sv=document.getElementById('hgSaves19'); if(sv) sv.remove(); renderHangar();
+  toast(`Loadout ${i+1} fitted`+(miss?` · ${miss} part${miss>1?'s':''} not owned or no room`:'')); }
+function lo19Mini(L){ const c=document.createElement('canvas'), u=4; c.width=GW*u; c.height=GH*u; const g=c.getContext('2d'); g.imageSmoothingEnabled=false;
+  for(let y=0;y<GH;y++) for(let x=0;x<GW;x++){ const z=ZONE[y]&&ZONE[y][x]; if(!z||z==='.') continue; g.fillStyle=z==='W'?'rgba(255,106,80,.28)':'rgba(62,230,154,.28)'; g.fillRect(x*u,y*u,u-1,u-1); }
+  if(L) for(const q of L.parts){ const D=ITEMS[q.k]; if(!D) continue; g.fillStyle=D.col; for(const [x,y] of rotCells(D.cells,q.r||0)) g.fillRect((q.x+x)*u,(q.y+y)*u,u-1,u-1); }
+  return c; }
+function lo19Panel(keep){ const bay=document.getElementById('hgBay18'); if(!bay) return; let p=document.getElementById('hgSaves19'); if(p&&!keep){ p.remove(); return; }
+  if(!p){ p=document.createElement('div'); p.id='hgSaves19'; bay.appendChild(p); }
+  const L=lo19(), P=curPlane(); p.innerHTML=`<div class="sv-h"><b>LOADOUTS · ${P.name}</b><button type="button" class="sv-x" aria-label="Close">✕</button></div>`;
+  L.forEach((s,i)=>{ const row=document.createElement('div'); row.className='sv-row'; const names=s?[...new Set(s.parts.map(q=>ITEMS[q.k]&&ITEMS[q.k].n.split(' ')[0]).filter(Boolean))].slice(0,4).join(', '):'';
+    row.innerHTML=`<span class="sv-n">${i+1}</span><span class="sv-mini"></span><span class="sv-t"><b>${s?s.parts.length+' PARTS':'EMPTY'}</b><small>${s?names:'Save what is on the jet now'}</small></span>`+(s?`<button type="button" class="btn small primary" data-a="load">LOAD</button>`:'')+`<button type="button" class="btn small" data-a="save">${s?'SAVE':'SAVE HERE'}</button>`;
+    row.querySelector('.sv-mini').appendChild(lo19Mini(s)); row.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.a==='load') lo19Load(i); else lo19Save(i); }); p.appendChild(row); });
+  p.querySelector('.sv-x').onclick=()=>{ try{ SFX.ui(); }catch(e){} p.remove(); }; }
+function hgActions19(){ const act=document.querySelector('#hangar > .actions'); if(!act) return;
+  if(!document.getElementById('btnSaves19')){ const b=document.createElement('button'); b.id='btnSaves19'; b.type='button'; b.className='btn small'; b.innerHTML='<i></i><span>SAVES</span>'; b.onclick=()=>{ if(drag) return; try{ SFX.ui(); ptClear(); }catch(e){} lo19Panel(false); }; act.appendChild(b); }
+  const sz=document.getElementById('sellzone'); if(sz&&!drag&&!sz.classList.contains('nosale')){ if(!/sellv/.test(sz.innerHTML)) sz.innerHTML='<i></i><span>SELL</span>'; } }
+
+/* ---------- tabs ---------- */
+function hgTabs19(){ const d=document.getElementById('hgDock18'); if(!d) return; const T=d.querySelectorAll('.dkTabs button[data-t]');
+  T.forEach(b=>{ const t=b.dataset.t, n=t==='s'?(S.stash||[]).length:(S.offers||[]).length; if(!b.querySelector('.tb19')){ b.innerHTML=`<i class="tb19"></i><span class="tl19"></span><em class="tc19"></em>`; }
+    b.querySelector('.tl19').textContent=t==='s'?'MY PARTS':'SHOP'; const em=b.querySelector('.tc19'); em.textContent=n||''; em.style.display=n?'':'none'; }); }
+{ const _hc=hgCounts18; hgCounts18=function(){ try{ hgTabs19(); }catch(e){} }; }
+
+/* ---------- one wrapper for all of it ---------- */
+{ const _rh=renderHangar; renderHangar=function(){ const r=_rh.apply(this,arguments);
+    try{ hgName19(); hgActions19(); hgTabs19(); hgLockView19();
+      if(HG19.dir){ const g=document.getElementById('grid'), d=HG19.dir; HG19.dir=0; if(g){ g.classList.remove('sl19L','sl19R'); void g.offsetWidth; g.classList.add(d>0?'sl19R':'sl19L'); } const L=document.getElementById('hgLock19'); if(L){ L.classList.remove('sl19L','sl19R'); void L.offsetWidth; L.classList.add(d>0?'sl19R':'sl19L'); } }
+      if(!HG19.preT){ HG19.preT=1; setTimeout(()=>{ HG19.preT=0; hgPrerender19(); },50); }
+    }catch(e){ console.warn('hangar 18.2',e); }
+    return r; }; }
+{ const _oh=openHangar; openHangar=function(){ HG19.view=null; const sv=document.getElementById('hgSaves19'); if(sv) sv.remove(); return _oh.apply(this,arguments); }; }
+/* launching from a locked view flies the jet you actually have */
+{ const L=document.getElementById('launch'); if(L) L.addEventListener('click',e=>{ if(HG19.view){ e.stopImmediatePropagation(); e.preventDefault(); HG19.view=null; renderHangar(); } },true); }
+
+/* ---------- swipe the bay to change jet ---------- */
+{ const bay=document.getElementById('hgBay18');
+  if(bay){ bay.addEventListener('pointerdown',e=>{ if(drag||(e.button!==undefined&&e.button>0)||screenName!=='hangar') return; if(e.target.closest('.icell,.link,.fznode,button,#hgSaves19,#hgLock19 button')) return; HG19.sw={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}; });
+    window.addEventListener('pointerup',e=>{ const s=HG19.sw; if(!s||e.pointerId!==s.id) return; HG19.sw=null; const dx=e.clientX-s.x, dy=e.clientY-s.y;
+      if(!drag&&Math.abs(dx)>55&&Math.abs(dx)>1.6*Math.abs(dy)){ HG19.swiped=performance.now(); hgCycle19(dx<0?1:-1); } });
+    window.addEventListener('pointercancel',e=>{ if(HG19.sw&&e.pointerId===HG19.sw.id) HG19.sw=null; });
+    bay.addEventListener('click',e=>{ if(performance.now()-HG19.swiped<450){ e.stopPropagation(); e.preventDefault(); } },true); } }
+window.addEventListener('keydown',e=>{ if(screenName!=='hangar'||drag||(e.target&&e.target.closest&&e.target.closest('input,textarea'))) return; if(!$('#planeSel').classList.contains('hidden')) return;
+  if(e.key==='ArrowLeft'){ hgCycle19(-1); e.preventDefault(); } else if(e.key==='ArrowRight'){ hgCycle19(1); e.preventDefault(); } });
+
+/* ---------- PC: right-click turns the part you are holding (or the one you picked up) ---------- */
+{ let last=0; const rot=e=>{ if(screenName!=='hangar') return; const now=performance.now(); if(now-last<60) return;
+    if(drag){ last=now; e.preventDefault(); e.stopPropagation(); drag.r=(drag.r+1)%4; try{ SFX.ui(); }catch(_){} moveDrag({clientX:drag.px,clientY:drag.py,pointerId:drag.pid,pointerType:'mouse'}); }
+    else if(PT18&&PT18.sel){ last=now; e.preventDefault(); try{ ptRotate(); }catch(_){} } };
+  document.addEventListener('mousedown',e=>{ if(e.button===2) rot(e); },true);
+  document.addEventListener('pointermove',e=>{ if(drag&&e.button===2&&(e.buttons&2)) rot(e); },true);
+  document.addEventListener('pointerdown',e=>{ if(e.button===2&&screenName==='hangar'&&(e.pointerType==='mouse'||!e.pointerType)){ e.stopPropagation(); e.preventDefault(); rot(e); } },true); }
+const DESK19=(()=>{ try{ return matchMedia('(hover:hover) and (pointer:fine)').matches; }catch(e){ return false; } })();
+{ const _h=hint; hint=function(t){ const r=_h.apply(this,arguments); try{ if(!t&&DESK19){ const el=document.getElementById('hgHint'); if(el) el.textContent='Click a part, then a slot · or drag it · right-click turns it'; } }catch(e){} return r; }; }
+
+{ const st=document.createElement('style'); st.id='hg182'; st.textContent=`
+html body canvas:not(#c){ background:transparent !important; }
+html body #wrap #hangar.h18 #hgBay18{ touch-action:none; }
+/* legend: both keys on the left; the name on the right */
+html body #wrap #hangar.h18 #hgLegend{ justify-content:flex-start !important; flex-direction:column !important; align-items:flex-start !important; gap:3px !important; right:auto !important; }
+#hgName19{ position:absolute; right:0; top:2px; z-index:6; display:flex; flex-direction:column; align-items:flex-end; gap:1px; padding:5px 9px 5px 12px; border:0; cursor:pointer; font:inherit; text-align:right;
+  background:linear-gradient(90deg,rgba(6,9,28,.35),rgba(6,9,28,.88) 30%); box-shadow:inset -3px 0 0 #ffcf3a; color:#fff6dc; max-width:58%; }
+#hgName19 b{ font-weight:400; font-size:18px; line-height:1; letter-spacing:1px; color:#ffcf3a; text-shadow:2px 2px 0 #6a1010; white-space:nowrap; }
+#hgName19 small{ font-size:8px; letter-spacing:1px; color:#5ff2ff; white-space:nowrap; }
+#hgName19 i{ font-style:normal; font-size:8px; letter-spacing:1px; color:#c9d1f2; opacity:.85; }
+#hgName19:active{ transform:translateY(1px); } #hgName19.lk b{ color:#9ba7da; text-shadow:2px 2px 0 #04061a; }
+#hgName19 em{ position:absolute; left:-6px; top:-4px; font-style:normal; font-size:8px; letter-spacing:1px; padding:2px 4px; color:#04061a; background:#5ff2ff; box-shadow:0 0 0 2px #04061a; animation:specPulse .9s ease-in-out infinite alternate; }
+#hgName19 em.dim{ background:#2c3680; color:#9ba7da; animation:none; }
+.hgArrow19{ position:absolute; top:50%; z-index:5; width:38px; height:64px; margin-top:-32px; padding:0; border:0; cursor:pointer; background:rgba(6,9,28,.7); box-shadow:inset 0 0 0 2px #2c3680,0 0 0 2px #04061a; display:flex; align-items:center; justify-content:center; }
+.hgArrow19 i{ width:16px; height:28px; background:var(--ar) center/contain no-repeat; image-rendering:pixelated; }
+#hgPrev19{ left:0; --ar:${ic19('left','#ffcf3a')}; } #hgNext19{ right:0; --ar:${ic19('right','#ffcf3a')}; }
+.hgArrow19:hover{ background:rgba(26,33,96,.85); } .hgArrow19:active{ transform:scale(.94); background:#27307a; }
+html body #wrap #hangar.h18.drag18 .hgArrow19, html body #wrap #hangar.h18.fzOn .hgArrow19, html body #wrap #hangar.h18.sel18on .hgArrow19{ display:none; }
+html body #wrap #hangar.h18.fzOn #hgName19{ display:none; }
+@keyframes sl19R{ from{ transform:translateX(46px); opacity:0; } to{ transform:none; opacity:1; } } @keyframes sl19L{ from{ transform:translateX(-46px); opacity:0; } to{ transform:none; opacity:1; } }
+#grid.sl19R, #hgLock19.sl19R{ animation:sl19R .24s ease-out; } #grid.sl19L, #hgLock19.sl19L{ animation:sl19L .24s ease-out; }
+/* locked jet preview */
+html body #wrap #hangar.h18.lock19 #grid, html body #wrap #hangar.h18.lock19 #hgHint{ visibility:hidden !important; }
+html body #wrap #hangar.h18.lock19 > .actions, html body #wrap #hangar.h18.lock19 #hgDock18{ opacity:.35; pointer-events:none; }
+html body #wrap #hangar.h18.lock19 #launch{ filter:grayscale(1) brightness(.6); }
+#hgBay18 canvas.lockplate19{ position:absolute; z-index:0; pointer-events:none; filter:brightness(.28) saturate(.2) contrast(1.2); }
+#hgLock19{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:4; width:min(260px,74%); padding:12px 12px 10px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center;
+  background:rgba(6,9,28,.9); box-shadow:inset 0 0 0 2px #ff8a6a,0 0 0 2px #04061a; color:#fff6dc; }
+#hgLock19.sl19R, #hgLock19.sl19L{ animation-name:none; }
+#hgLock19 .lk-ic{ width:30px; height:30px; background:${ic19('crate','#ffcf3a')} center/contain no-repeat; image-rendering:pixelated; display:none; }
+#hgLock19 b{ font-weight:400; font-size:15px; color:#ffcf3a; } #hgLock19 span{ font-size:10px; line-height:1.4; letter-spacing:1px; color:#ff9a8a; } #hgLock19 small{ font-size:8px; letter-spacing:1px; color:#9ba7da; }
+#hgLock19 .btn{ min-height:44px !important; min-width:170px; margin:2px 0 !important; }
+/* the action row: one look for all four */
+html body #wrap #hangar.h18 > .actions #hgJet{ display:none !important; }
+html body #wrap #hangar.h18 > .actions #btnSaves19{ order:4; }
+html body #wrap #hangar.h18 > .actions > #btnFuse, html body #wrap #hangar.h18 > .actions > #btnClear, html body #wrap #hangar.h18 > .actions > #sellzone, html body #wrap #hangar.h18 > .actions > #btnSaves19{
+  ${v11Slice('btn_secondary_normal',2)} color:#eaf1ff !important; text-shadow:1px 1px 0 #04061a !important; background:none !important; box-shadow:none !important; gap:6px !important; flex-direction:row !important; font-size:11px !important; letter-spacing:1px !important; }
+html body #wrap #hangar.h18 > .actions > #btnFuse:active, html body #wrap #hangar.h18 > .actions > #btnClear:active, html body #wrap #hangar.h18 > .actions > #btnSaves19:active{ ${v11Slice('btn_secondary_pressed',2)} }
+html body #wrap #hangar.h18 > .actions > * > i{ width:14px; height:14px; flex:0 0 14px; background:var(--bi) center/contain no-repeat; image-rendering:pixelated; display:block; }
+html body #wrap #hangar.h18 > .actions > #btnFuse{ --bi:${ic19('fuse','#3ee6ff')}; } html body #wrap #hangar.h18 > .actions > #btnFuse em{ display:none !important; }
+html body #wrap #hangar.h18 > .actions > #btnClear{ --bi:${ic19('unfit','#ffcf3a')}; }
+html body #wrap #hangar.h18 > .actions > #sellzone{ --bi:${ic19('coin','#ffcf3a')}; color:#ffb0a0 !important; }
+html body #wrap #hangar.h18 > .actions > #btnSaves19{ --bi:${ic19('save','#5ff2ff')}; }
+html body #wrap #hangar.h18.drag18 > .actions > #sellzone{ ${v11Slice('btn_primary_normal',2)} color:#fff !important; flex-direction:column !important; gap:0 !important; }
+html body #wrap #hangar.h18 > .actions > #sellzone.hot{ filter:brightness(1.35); }
+html body #wrap #hangar.h18 > .actions > #sellzone .sellv{ color:#ffe27a; }
+/* MY PARTS / SHOP: two big tabs */
+#hgDock18 .dkTabs{ gap:4px !important; padding:4px 4px 0 !important; background:#04061a; }
+html body #wrap #hangar.h18 #hgDock18 .dkTabs button[data-t]{ min-height:44px !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:8px !important; font-size:14px !important; letter-spacing:2px !important;
+  border:9px solid transparent !important; border-image:${typeof v13u==='function'?v13u('ps_tab_normal'):'none'} 18 fill / 9px stretch !important; background:none !important; box-shadow:none !important; color:#c9d1f2 !important; padding:0 4px !important; image-rendering:pixelated; transition:transform .08s; }
+html body #wrap #hangar.h18 #hgDock18 .dkTabs button[data-t].on{ border-image-source:${typeof v13u==='function'?v13u('ps_tab_active'):'none'} !important; color:#ffcf3a !important; text-shadow:1px 1px 0 #6a1010; transform:translateY(-2px); filter:drop-shadow(0 0 6px rgba(255,207,58,.35)); }
+html body #wrap #hangar.h18 #hgDock18 .dkTabs button[data-t]:not(.on):hover{ color:#fff !important; } html body #wrap #hangar.h18 #hgDock18 .dkTabs button[data-t]:active{ transform:translateY(1px); }
+#hgDock18 .dkTabs .tb19{ width:18px; height:18px; flex:0 0 18px; background:var(--ti) center/contain no-repeat; image-rendering:pixelated; }
+#hgDock18 .dkTabs button[data-t="s"]{ --ti:${ic19('crate','#5ff2ff')}; } #hgDock18 .dkTabs button[data-t="d"]{ --ti:${ic19('cart','#ffcf3a')}; }
+#hgDock18 .dkTabs .tc19{ font-style:normal; font-size:10px; min-width:18px; height:18px; line-height:18px; padding:0 4px; letter-spacing:0; text-align:center; color:#04061a; background:#ffcf3a; box-shadow:0 0 0 2px #04061a; }
+#hgDock18 .dkTabs button[data-t="s"] .tc19{ background:#5ff2ff; }
+#hgDock18 .dkTabs button > b{ display:none !important; }
+html body #wrap #hangar.h18 #hgDock18 .dkTabs #btnReroll{ ${v11Slice('btn_gold_normal',1)} color:#2a1600 !important; min-height:40px !important; max-height:40px !important; }
+/* loadout panel */
+#hgSaves19{ position:absolute; left:4px; right:4px; bottom:2px; z-index:8; padding:6px; background:rgba(6,9,28,.96); box-shadow:inset 0 0 0 2px #5ff2ff,0 0 0 2px #04061a; display:flex; flex-direction:column; gap:5px; }
+#hgSaves19 .sv-h{ display:flex; align-items:center; justify-content:space-between; color:#5ff2ff; font-size:11px; letter-spacing:1px; } #hgSaves19 .sv-h b{ font-weight:400; }
+#hgSaves19 .sv-x{ width:40px; height:36px; border:0; background:#141a52; color:#cfd6ff; font:inherit; cursor:pointer; box-shadow:inset 0 0 0 2px #5a68c8; }
+#hgSaves19 .sv-row{ display:flex; align-items:center; gap:6px; padding:4px; background:#0c1136; box-shadow:inset 0 0 0 2px #2a3270; }
+#hgSaves19 .sv-n{ font-size:16px; color:#ffcf3a; width:16px; text-align:center; } #hgSaves19 .sv-mini canvas{ display:block; width:27px; height:30px; image-rendering:pixelated; }
+#hgSaves19 .sv-t{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; } #hgSaves19 .sv-t b{ font-weight:400; font-size:11px; color:#fff; } #hgSaves19 .sv-t small{ font-size:8px; color:#9ba7da; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#hgSaves19 .btn{ min-height:42px !important; min-width:64px; margin:0 !important; padding:2px 8px !important; font-size:11px !important; }
+`; document.head.appendChild(st); }
+
+/* ================= 2 · jets ================= */
+/* ---- A-4SU ---- */
+A4.IV=0.075; A4.RUN=3; A4.RUNK=10;
+PATTERNS.aden.iv=A4.IV; try{ GUNS.a4.iv=A4.IV; }catch(e){}
+ITEMS.aden.d='The A-4SU\'s guns: two streams of 30 mm shells at a very high rate from the wing roots; each power-up adds a stream (up to 5).';
+Object.assign(PLANES.a4,{unlock:99, spd:1.2, wtK:0, touchK:1.15, bombs:2,
+  blurb:'The scooter, re-engined and stripped for speed. The fastest jet in the hangar, built to wreck ships and ground targets.',
+  gun:{name:'Twin ADEN 30 mm',desc:'Two streams of 30 mm shells at a very high rate. Power-ups add streams.',col:'#ff8a4a'},
+  perks:[['rate','Ground attack','+40% damage to ships and ground targets, bosses included.'],['payload','Gun run','Bomb: 3 seconds untouchable, the guns fire 10x faster with double-size shells.']],
+  bars:{Firepower:5,Speed:5,Agility:4,Armour:2,Payload:3,Stealth:2},
+  mask:['....1....','...212...','...111...','...212...','..32123..','.5431345.','....2....','....4....','...646...','.........'],
+  zone:['....W....','...WWW...','...WWW...','...WWW...','..WWWWW..','.WWWWWWW.','....U....','....U....','...UUU...','.........']});
+{ const P=PLANES.a4; let w=0,u=0; P.mask.forEach((row,y)=>[...row].forEach((c,x)=>{ if(c!=='.'){ if(P.zone[y][x]==='W') w++; else u++; } })); P.slots=w+u; P.wslots=w; P.uslots=u; }
+/* last in line: F-15SG · F-16 · F-35A · A-4SU */
+{ const i=PLANE_ORDER.indexOf('a4'); if(i>=0){ PLANE_ORDER.splice(i,1); PLANE_ORDER.push('a4'); } try{ [...document.querySelectorAll('#planeSel .ps-tabs .ps-tab')].forEach((b,j)=>{ b.dataset.id=PLANE_ORDER[j]; b.onclick=()=>psGoTo(j); }); }catch(e){}
+  try{ const j=JET_FILES.findIndex(f=>f.id==='a4'); if(j>=0){ const F=JET_FILES.splice(j,1)[0]; F.game='3 hits · 3 bombs · fastest jet · Twin ADEN 30 mm · +40% damage to ships and ground targets · bomb: 3 s gun run'; JET_FILES.push(F); } }catch(e){} }
+/* opens after finishing the campaign (sortie 10, 20, 30 …) flying the F-16 */
+function a4Earned(){ try{ const c=MEDAL.st.clr&&MEDAL.st.clr.f16; return !!(c&&((c&(1<<9))||(c&(1<<19)))); }catch(e){ return false; } }
+a4Grant=function(){ try{ if(S&&S.started&&a4Earned()&&unlockJet('a4')) JU.pending='a4';
+    if(!a4Earned()&&JU.pending==='a4') JU.pending=null;
+    if(UNL.a4&&!a4Earned()){ delete UNL.a4; try{ localStorage.setItem(UNL_KEY,JSON.stringify(UNL)); }catch(e){} if(S&&S.plane==='a4'){ S.plane='f15'; applyPlane(true); try{ ensureUniqueGun(); }catch(e){} save(); } } }catch(e){} };
+a4Grant();
+{ const _lc=levelClear; levelClear=function(){ const lv=S.level, id=curPlane().id, rush=typeof RUSH!=='undefined'&&RUSH.on; const r=_lc.apply(this,arguments);
+    try{ if(!rush&&id==='f16'&&lv%NLEVELS===0&&unlockJet('a4')){ JU.pending='a4'; setTimeout(juMaybe,1200); } }catch(e){} return r; }; }
+{ const _pr=psRender; psRender=function(){ const r=_pr.apply(this,arguments); try{ const i=PLANE_ORDER.indexOf('a4'), tb=document.querySelectorAll('#planeSel .ps-tab')[i];
+      if(tb&&!jetOpen('a4')){ const sm=tb.querySelector('small'); if(sm) sm.textContent='F-16 · SORTIE 10'; }
+      if(PLANE_ORDER[PSEL.i]==='a4'&&!jetOpen('a4')){ const L=document.querySelector('#planeSel .ps-lockline'); if(L) L.textContent='LOCKED · FINISH THE CAMPAIGN FLYING THE F-16 TO UNLOCK'; } }catch(e){} return r; }; }
+/* the bomb: a 3 s gun run */
+bombA4=function(p){ p.inv=Math.max(p.inv||0,A4.RUN); G.run18={t:0,dur:A4.RUN,q:0}; G.flash=Math.max(G.flash||0,0.12); G.shake=Math.max(G.shake,4); try{ SFX.bomb(); }catch(e){} showMsg('GUN RUN',1.0); };
+{ const _bb=bombBusy17; bombBusy17=function(){ if(G&&G.p&&curPlane().id==='a4') return !!G.run18; return _bb.apply(this,arguments); }; }
+{ const _ub=useBomb; useBomb=function(){ const p=G&&G.p; if(p&&G.run18&&curPlane().id==='a4'){ if(p.bombs>0&&!G.run18.q){ G.run18.q=1; } return; } return _ub.apply(this,arguments); }; }
+{ const _u=update; update=function(dt){ const r=_u.apply(this,arguments); const R=G&&G.run18; if(R&&!paused){ R.t+=dt; if(R.t>=R.dur){ const q=R.q; G.run18=null; if(q&&G.p&&G.p.bombs>0&&curPlane().id==='a4'){ G.p.bombs--; G.bombs17=(G.bombs17||0)+1; bombA4(G.p); } } } return r; }; }
+{ const _fw=fireWeapons; fireWeapons=function(dt){ const R=G&&G.run18&&G.L&&curPlane().id==='a4'?G.run18:null; const keep=[];
+    if(R) for(const u of G.L.units){ if(u.pattern!=='aden'&&u.payload!=='aden') continue; const pat=PATTERNS[u.pattern]; const iv=u.ivE||pat.iv/u.rate, fast=iv/A4.RUNK, m=fast<dt?(dt/fast):1;
+      keep.push([u,u.ivE,u.dmE]); u.ivE=fast; u.dmE=(u.dmE!=null?u.dmE:u.dmg)*m; }
+    G.run18big=!!R; const n0=G.fx.length; let r; try{ r=_fw.apply(this,arguments); } finally{ G.run18big=false; for(const [u,a,b] of keep){ u.ivE=a; u.dmE=b; } }
+    for(let i=n0;i<G.fx.length;i++) if(G.fx[i]) G.fx[i].pm=1;   /* muzzle flashes of the player's guns: drawn under the jet */
+    return r; }; }
+{ const _pa=PAYLOADS.aden; PAYLOADS.aden=function(){ const n=G.pb.length; const r=_pa.apply(this,arguments); if(G.run18big) for(let i=n;i<G.pb.length;i++){ const b=G.pb[i]; b.r*=2; b.big=2; } return r; }; }
+{ const _dgr=drawGunRound; drawGunRound=function(b){ if(b.gun==='a4'&&b.big>1){ ctx.save(); ctx.translate(b.x,b.y); ctx.scale(b.big,b.big); ctx.translate(-b.x,-b.y); try{ return _dgr.apply(this,arguments); } finally{ ctx.restore(); } } return _dgr.apply(this,arguments); }; }
+{ const _dp=drawPlayer; drawPlayer=function(p){ const R=G&&G.run18; if(R&&p&&p.dead<=0){ const t=performance.now()/1000; ctx.save(); ctx.globalCompositeOperation='lighter'; const g=glowSpr('#ff8a4a',3); ctx.globalAlpha=0.35+0.2*Math.sin(t*30); ctx.drawImage(g.img,p.x-g.w*1.6/2,p.y-g.h*1.6/2,g.w*1.6,g.h*1.6); ctx.restore(); } return _dp.apply(this,arguments); }; }
+
+/* ---- F-16: the slot under the main gun takes weapons ---- */
+{ const P=PLANES.f16; P.zone[2]='...WWW...'; let w=0,u=0; P.mask.forEach((row,y)=>[...row].forEach((c,x)=>{ if(c!=='.'){ if(P.zone[y][x]==='W') w++; else u++; } })); P.slots=w+u; P.wslots=w; P.uslots=u; }
+try{ applyPlane(true); }catch(e){}
+
+/* ---- F-15: plasma bolts instead of brass shells ---- */
+function f15Round19(f){ const Wd=16,Hd=36, c=document.createElement('canvas'); c.width=Wd; c.height=Hd; const g=c.getContext('2d');
+  const P=['#4a0a03','#a8220a','#ff6a14','#ffb43a','#ffe27a','#fffbe6'], cx=7.5;
+  const R=y=>y<1.5?0:y<10?4.4*Math.sqrt((y-1.5)/8.5):4.4*Math.pow(Math.max(0,1-(y-10)/22),1.3);
+  const wig=y=>y<13?0:Math.sin((y-13)*0.75+f*2.1)*Math.min(1.5,(y-13)*0.1);
+  for(let y=0;y<Hd;y++){ const r=R(y+0.5); if(!(r>0.2)) continue; for(let x=0;x<Wd;x++){ const dx=Math.abs(x+0.5-(cx+0.5+wig(y))); if(dx>r+0.35) continue; const t=dx/(r+0.35), tail=Math.max(0,(y-11)/21);
+      let i= t>0.8?0: t>0.6?1: t>0.4?2: t>0.22?3: 4; if(y<14&&t<0.3) i=5; i=Math.max(0,i-Math.round(tail*2.8)); if(tail>0.5&&((x*7+y*3+f)%4===0)) continue;
+      g.fillStyle=P[i]; g.fillRect(x,y,1,1); } }
+  g.fillStyle='#fffbe6'; g.fillRect(7,0,2,2); g.fillStyle='#ffe27a'; g.fillRect(6,3,1,1); g.fillRect(9,3,1,1);
+  g.fillStyle='#ffd04a'; const sp=[[3,7],[12,8],[2,13],[13,12]]; const k=f%2; g.fillRect(sp[k][0],sp[k][1],1,1); g.fillRect(sp[k+2][0],sp[k+2][1],1,1);
+  return {img:c,w:8,h:18}; }
+const F15R19=[0,1,2].map(f15Round19); GUN_SPR.f15=F15R19[0];
+{ const _dgr=drawGunRound; drawGunRound=function(b){ if(b.gun!=='f15') return _dgr.apply(this,arguments); const s=F15R19[(Math.floor(performance.now()/70)+(b.x|0))%3], ang=Math.atan2(b.vy,b.vx)+Math.PI/2;
+    ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(ang); ctx.drawImage(s.img,-s.w/2,-s.h*0.3,s.w,s.h); ctx.restore(); }; }
+
+/* ---- Missile Rack: smaller fins (the fin rows are pulled in toward the body) ---- */
+function fixMissile19(){ if(V182.msl) return true; if(typeof NA==='undefined'||!NA.weapon_missile_projectile||!NA.weapon_missile_projectile.img||!NA.weapon_missile_projectile.img.width) return false;
+  const s=NA.weapon_missile_projectile, im=s.img, Wd=im.width, Hd=im.height, c=document.createElement('canvas'); c.width=Wd; c.height=Hd; const g=c.getContext('2d'); g.drawImage(im,0,0);
+  const src=g.getImageData(0,0,Wd,Hd), out=g.createImageData(Wd,Hd), A=(x,y)=>src.data[(y*Wd+x)*4+3];
+  /* body edges from the middle third of the sprite */
+  const ys=Math.round(Hd*0.15), ye=Math.round(Hd*0.38); let L=Wd,R=0; for(let y=ys;y<ye;y++) for(let x=0;x<Wd;x++) if(A(x,y)>40){ if(x<L) L=x; if(x>R) R=x; }
+  const f0=Math.round(Hd*0.40), f1=Math.round(Hd*0.63), K=0.62;
+  for(let y=0;y<Hd;y++) for(let x=0;x<Wd;x++){ let sx=x; if(y>=f0&&y<f1){ if(x<L) sx=Math.round(L-(L-x)/K); else if(x>R) sx=Math.round(R+(x-R)/K); }
+    const o=(y*Wd+x)*4; if(sx<0||sx>=Wd) continue; const i=(y*Wd+sx)*4; for(let k=0;k<4;k++) out.data[o+k]=src.data[i+k]; }
+  g.putImageData(out,0,0); s.img=c; V182.msl=1; return true; }
+{ let n=0; const tm=setInterval(()=>{ if(fixMissile19()||++n>60) clearInterval(tm); },500); }
+
+/* ---- gunfire under the jets: the player's muzzle flashes are drawn before the jet ---- */
+{ let pmPass=false; const _df=drawFx; drawFx=function(f){ if(f&&f.pm&&!pmPass) return; return _df.apply(this,arguments); };
+  const _dp=drawPlayer; drawPlayer=function(p){ if(G&&G.fx){ pmPass=true; try{ for(const f of G.fx) if(f.pm) _df(f); } finally{ pmPass=false; } } return _dp.apply(this,arguments); }; }
+
+/* ================= 3 · enemies and bosses ================= */
+/* ---- AA guns, flak towers and bunkers: 50% bigger, fixed to the ground ---- */
+const FIX19={turret:1,bunker:1,flaktower:1};
+for(const k in FIX19){ EBASE[k].r=+(EBASE[k].r*1.5).toFixed(1); EDEF[k].scl=(EDEF[k].scl||1)*1.5; }
+for(const k of ['bunker','flaktower']) if(TOPS14[k]) TOPS14[k]=TOPS14[k].map(([s,x,y,c])=>[s,x*1.5,y*1.5,c*1.5]);
+{ const d=EDEF.turret, top=d.top; const _de=drawEnemy; drawEnemy=function(e){ if(!e||e.type!=='turret'||!top) return _de.apply(this,arguments); d.top=null; try{ _de.apply(this,arguments); } finally{ d.top=top; }
+    const ts=ES[top]&&ES[top](); if(ts) blit(ts,e.x,e.y,aimedAt(e.x,e.y),1,e.hit>0,unitAlpha(e),1.5); }; }
+{ const _ue=updateEnemy; updateEnemy=function(e,dt){ if(!e||!FIX19[e.type]) return _ue.apply(this,arguments); const x0=e.x, y0=e.y; const r=_ue.apply(this,arguments);
+    if(!e.dead&&!e.leaving){ e.x=x0; e.y=y0+groundV()*dt; e.vx=0; e.vy=groundV(); } return r; }; }
+
+/* ---- Croc river monitor: bow downstream from first sight to last, holding a slowly sinking station ---- */
+riverHd17=function(e){ const ty=tileY(e.y), k=(rxJungle(ty+3)-rxJungle(ty-3))/6; return Math.atan2(1,k); };
+{ const E=ELITES.croc, _up=E.upd; E.upd=(e,dt)=>{ const r=_up(e,dt); if(!e.leaving&&e.y>=20){ const ty=H*0.2+Math.min(e.life||0,28)*4.5; e.vy=clamp((ty-e.y)*1.4,-40,90); } if(!e._hd19){ e._hd19=1; e.hd=riverHd17(e); } return r; };
+  const _i=E.init; E.init=e=>{ if(_i) _i(e); e.hd=Math.PI/2; }; }
+
+/* ---- Ghost (Pale Rider): 40% less health ---- */
+BOSSES[4].hp=Math.round(BOSSES[4].hp*0.6);
+
+/* ---- Bastion (Iron Harbour): weapons on the carrier's own mounts ---- */
+CSEC[0].parts=[{kind:'vls',l:[-57,186],rw:28,rh:38,hp:150},{kind:'gun',l:[-78,212],r:17,hp:130},{kind:'gun',l:[66,325],r:17,hp:130},{kind:'ciws',l:[84,204],r:13,hp:100},{kind:'ciws',l:[-62,334],r:13,hp:100}];
+CSEC[1].parts=[{kind:'tower',l:[50,30],rw:40,rh:150,hp:340},{kind:'laser',l:[52,-77],r:16,hp:220},{kind:'ciws',l:[-88,-32],r:13,hp:100},{kind:'ciws',l:[82,64],r:13,hp:100},{kind:'ciws',l:[80,-78],r:13,hp:100}];
+CSEC[2].parts=[{kind:'gun',l:[0,-418],r:17,hp:260},{kind:'gun',l:[-70,-206],r:17,hp:260},{kind:'ciws',l:[-33,-325],r:13,hp:160},{kind:'ciws',l:[27,-315],r:13,hp:160},{kind:'vls',l:[42,-171],rw:28,rh:36,hp:260}];
+/* damage shows: under half health a mount smokes, sparks and darkens; the beam laser on the island keeps its own look */
+{ const D=BDEF[3], _d=D.draw; D.draw=(b,a,hit)=>{ _d(b,a,hit); if(!b.secs||b.dying>0) return; const t=b.t;
+    for(const sec of b.secs) for(const p of sec){ if(p.dead||!(p.mhp>0)||p.hp/p.mhp>0.5) continue; const [x,y]=cpos(b,p.l); if(y<-40||y>H+40) continue; const k=1-p.hp/p.mhp*2;
+      ctx.save(); ctx.globalAlpha=0.28+0.3*k; ctx.fillStyle='#120c08'; if(p.rw){ const w=p.rw*b.cs, h=p.rh*b.cs; ctx.fillRect(x-w/2+2,y-h/2+2,w-4,h-4); } else { ctx.beginPath(); ctx.arc(x,y,(p.r||12)*0.8,0,TAU); ctx.fill(); }
+      ctx.globalAlpha=1; ctx.fillStyle=Math.sin(t*14+p.l[0])>0?'#ffb040':'#ff6a20'; ctx.fillRect(x-1.5+Math.sin(t*9+p.l[1])*3,y-1.5,3,3); ctx.restore();
+      if(!paused&&Math.random()<0.10+0.2*k) G.fx.push({x:x+rnd(-5,5),y,vx:rnd(-8,8),vy:-26,life:1.0,t:0,smoke:true,size:7+5*k});
+      if(!paused&&Math.random()<0.04*k) G.fx.push({x,y,vx:rnd(-90,90),vy:rnd(-90,40),life:0.35,t:0,col:'#ffd27a',r:1.4,spark:true}); } }; }
 
 </script>
 </body>

@@ -2,7 +2,7 @@
 
 A 16-bit arcade shoot-'em-up: fly RSAF jets through 10 sorties over Singapore and defend the Lion City.
 
-Four jets to fly: the F-15SG, the A-4SU Super Skyhawk (opens after sortie 2), the F-16C/D+ and the F-35A.
+Four jets to fly: the F-15SG, the F-16C/D+, the F-35A and the A-4SU Super Skyhawk (the reward jet: finish the campaign flying the F-16).
 
 **Play in your browser:** https://inthemightyjungle.github.io/Lion-Strike/
 
