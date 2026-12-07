@@ -22,8 +22,14 @@ From the main menu, **Boss rush** sends you against all ten bosses back to back:
 - **Your loadout:** your own campaign jet and hangar parts, upgrades included. Not ranked.
 
 ## Controls
-- **Touch:** drag anywhere to fly; tap the bomb icon (or put a second finger down) to drop a bomb.
+- **Touch:** drag anywhere to fly; tap the **BOMB** button (or put a second finger down) to drop a bomb.
 - **Keyboard:** arrow keys to fly, **Space** for a bomb, **P** to pause, **Esc** to go back.
+
+## Hangar
+- **Change jet:** tap the ◀ ▶ arrows beside the jet, swipe left or right, or use the arrow keys. Locked jets show how to unlock them.
+- **Fit parts:** tap a part in **MY PARTS** or **SHOP**, then tap a glowing slot, or drag it there. On a PC, right-click while holding a part to turn it.
+- **Saves:** each jet has two slots to save and load its weapon layout.
+- Tap the jet's name (top right) for its stats and upgrades.
 
 ## Play statistics
 The game sends anonymous play statistics to the developer: a random ID for each device, play time, sortie results and scores. No names, accounts or personal details are collected. Ranked boss rush runs also send the callsign you type, which is shown to everyone on the leaderboard along with your jet, targets, time and score.
