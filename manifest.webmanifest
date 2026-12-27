@@ -52,6 +52,34 @@
    "label": "Title screen"
   },
   {
+   "src": "screenshots/shot-city.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Sortie 1: over Marina Bay"
+  },
+  {
+   "src": "screenshots/shot-jungle.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Sortie 6: along the jungle river"
+  },
+  {
+   "src": "screenshots/shot-fort.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Sortie 8: the fortress island at night"
+  },
+  {
+   "src": "screenshots/shot-strait.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Sortie 2: the destroyer Kris"
+  },
+  {
    "src": "screenshots/shot-boss.jpg",
    "sizes": "540x1080",
    "type": "image/jpeg",

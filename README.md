@@ -4,6 +4,8 @@ A 16-bit arcade shoot-'em-up: fly RSAF jets through 10 sorties over Singapore an
 
 Four jets to fly: the F-15SG, the F-16C/D+, the F-35A and the A-4SU Super Skyhawk (the reward jet: finish the campaign flying the F-16).
 
+<img src="screenshots/shot-city.jpg" width="24%" alt="Flying over Marina Bay"> <img src="screenshots/shot-jungle.jpg" width="24%" alt="Gun positions and a tank road beside a jungle river"> <img src="screenshots/shot-fort.jpg" width="24%" alt="Night attack on the fortress island"> <img src="screenshots/shot-strait.jpg" width="24%" alt="The destroyer Kris comes out of a cloud bank">
+
 **Play in your browser:** https://inthemightyjungle.github.io/Lion-Strike/
 
 No sign-in and no download. It works on phones, tablets and computers.
@@ -13,7 +15,13 @@ No sign-in and no download. It works on phones, tablets and computers.
 - **Android (Chrome):** open the link and tap **Install app** on the title screen, or **⋮ → Install app**.
 - **PC (Chrome / Edge):** click the install icon in the address bar.
 
-It then launches full-screen like an app, works offline after the first visit, and keeps your saved progress.
+It then launches full-screen like an app and keeps your saved progress. A minute or so after the first visit the maps and music are stored too, so it also works offline.
+
+## The sorties
+- Every sortie has its own long painted map. Guns sit in dug-in positions, tanks follow the roads and ships keep to open water.
+- **Ground targets:** fuel tanks, parked aircraft, trucks and radar domes can be destroyed for points and coins. Fuel tanks set each other off.
+- **Kill chain:** kills without a pause raise the score: ×1.2 at 10, ×1.5 at 25, ×2 at 50.
+- **Grade:** each sortie ends with a grade from C to S. Your best one shows in the hangar and on the sortie buttons.
 
 ## Boss rush
 From the main menu, **Boss rush** sends you against all ten bosses back to back: **Normal** (sortie 1–10 strength), **Hard** (11–20) or **Impossible** (21–30). Hits carry over from boss to boss and the clock runs throughout. Your campaign is not affected.
@@ -35,4 +43,4 @@ From the main menu, **Boss rush** sends you against all ten bosses back to back:
 The game sends anonymous play statistics to the developer: a random ID for each device, play time, sortie results and scores. No names, accounts or personal details are collected. Ranked boss rush runs also send the callsign you type, which is shown to everyone on the leaderboard along with your jet, targets, time and score.
 
 ## What's in this repository
-`index.html` is the whole game. `music/` holds the soundtrack, `icons/` and `manifest.webmanifest` make it installable, and `sw.js` lets it run offline. Updating the game means replacing these files with a new build; players get the new version on their next launch.
+`index.html` is the game. `maps/` holds the painted maps, `music/` the soundtrack, `icons/` and `manifest.webmanifest` make it installable, and `sw.js` lets it run offline. Updating the game means replacing these files with a new build; players get the new version on their next launch.
