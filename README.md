@@ -43,4 +43,4 @@ From the main menu, **Boss rush** sends you against all ten bosses back to back:
 The game sends anonymous play statistics to the developer: a random ID for each device, play time, sortie results and scores. No names, accounts or personal details are collected. Ranked boss rush runs also send the callsign you type, which is shown to everyone on the leaderboard along with your jet, targets, time and score.
 
 ## What's in this repository
-`index.html` is the game. `maps/` holds the painted maps, `music/` the soundtrack, `icons/` and `manifest.webmanifest` make it installable, and `sw.js` lets it run offline. Updating the game means replacing these files with a new build; players get the new version on their next launch.
+`index.html` is the game. `art/` holds the sprite pictures, `maps/` the painted maps, `music/` the soundtrack, `icons/` and `manifest.webmanifest` make it installable, and `sw.js` lets it run offline. Updating the game means replacing these files with a new build; players get the new version on their next launch.
