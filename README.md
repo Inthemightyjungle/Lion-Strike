@@ -4,7 +4,7 @@ A 16-bit arcade shoot-'em-up: fly RSAF jets through 10 sorties over Singapore an
 
 Four jets to fly: the F-15SG, the F-16C/D+, the F-35A and the A-4SU Super Skyhawk (the reward jet: finish the campaign flying the F-16).
 
-<img src="screenshots/shot-city.jpg" width="24%" alt="Flying over Marina Bay"> <img src="screenshots/shot-jungle.jpg" width="24%" alt="Gun positions and a tank road beside a jungle river"> <img src="screenshots/shot-fort.jpg" width="24%" alt="Night attack on the fortress island"> <img src="screenshots/shot-strait.jpg" width="24%" alt="The destroyer Kris comes out of a cloud bank">
+<img src="screenshots/shot-city.jpg" width="24%" alt="Flying over Marina Bay"> <img src="screenshots/shot-jungle.jpg" width="24%" alt="Gun positions and a tank road beside a jungle river"> <img src="screenshots/shot-fort.jpg" width="24%" alt="Night attack on the fortress island"> <img src="screenshots/shot-strait.jpg" width="24%" alt="The destroyer Kris in the Singapore Strait, foam behind it">
 
 **Play in your browser:** https://inthemightyjungle.github.io/Lion-Strike/
 
