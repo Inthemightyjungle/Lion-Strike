@@ -4,7 +4,9 @@ A 16-bit arcade shoot-'em-up: fly RSAF jets through 10 sorties over Singapore an
 
 Four jets to fly: the F-15SG, the F-16C/D+, the F-35A and the A-4SU Super Skyhawk (the reward jet: finish the campaign flying the F-16).
 
-<img src="screenshots/shot-city.jpg" width="24%" alt="Flying over Marina Bay"> <img src="screenshots/shot-jungle.jpg" width="24%" alt="Gun positions and a tank road beside a jungle river"> <img src="screenshots/shot-fort.jpg" width="24%" alt="Night attack on the fortress island"> <img src="screenshots/shot-strait.jpg" width="24%" alt="The destroyer Kris in the Singapore Strait, foam behind it">
+<img src="screenshots/shot-city.jpg" width="24%" alt="Flying over Marina Bay"> <img src="screenshots/shot-coast.jpg" width="24%" alt="A warship between green islands, surf on the beaches"> <img src="screenshots/shot-storm.jpg" width="24%" alt="Forked lightning between storm clouds over a rough sea"> <img src="screenshots/shot-ocean.jpg" width="24%" alt="Above the clouds, the ocean far below">
+
+<img src="screenshots/shot-jungle.jpg" width="24%" alt="Gun positions and a tank road beside a jungle river"> <img src="screenshots/shot-fort.jpg" width="24%" alt="Night attack on the fortress island"> <img src="screenshots/shot-strait.jpg" width="24%" alt="The destroyer Kris in the Singapore Strait, a broad wake behind it"> <img src="screenshots/shot-sub.jpg" width="24%" alt="The super submarine Leviathan on a dark sea at night">
 
 **Play in your browser:** https://inthemightyjungle.github.io/Lion-Strike/
 
@@ -19,6 +21,7 @@ It then launches full-screen like an app and keeps your saved progress. A minute
 
 ## The sorties
 - Every sortie has its own long painted map. Guns sit in dug-in positions, tanks follow the roads and ships keep to open water.
+- **Sea and sky:** waves roll across the water, surf breaks on the beaches and ships leave foam behind them. Clouds pass in layers above and below you. In the sortie 5 storm, lightning lights the clouds from inside and thunder follows. **Options → Flashes: OFF** keeps the lightning soft.
 - **Ground targets:** fuel tanks, parked aircraft, trucks and radar domes can be destroyed for points and coins. Fuel tanks set each other off.
 - **Kill chain:** kills without a pause raise the score: ×1.2 at 10, ×1.5 at 25, ×2 at 50.
 - **Grade:** each sortie ends with a grade from C to S. Your best one shows in the hangar and on the sortie buttons.

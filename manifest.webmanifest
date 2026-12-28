@@ -59,6 +59,20 @@
    "label": "Sortie 1: over Marina Bay"
   },
   {
+   "src": "screenshots/shot-coast.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Sortie 2: between the islands of the strait"
+  },
+  {
+   "src": "screenshots/shot-storm.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Sortie 5: the storm"
+  },
+  {
    "src": "screenshots/shot-jungle.jpg",
    "sizes": "540x1080",
    "type": "image/jpeg",
@@ -66,18 +80,18 @@
    "label": "Sortie 6: along the jungle river"
   },
   {
+   "src": "screenshots/shot-sub.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Sortie 7: the super submarine Leviathan"
+  },
+  {
    "src": "screenshots/shot-fort.jpg",
    "sizes": "540x1080",
    "type": "image/jpeg",
    "form_factor": "narrow",
    "label": "Sortie 8: the fortress island at night"
-  },
-  {
-   "src": "screenshots/shot-strait.jpg",
-   "sizes": "540x1080",
-   "type": "image/jpeg",
-   "form_factor": "narrow",
-   "label": "Sortie 2: the destroyer Kris"
   },
   {
    "src": "screenshots/shot-boss.jpg",
