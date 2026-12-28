@@ -18358,8 +18358,8 @@ async function build20(z){ if(z.st>0){ z.drop=0; return z.pr; } if(z.bad>3) retu
     const im=new Image(); await new Promise((ok,no)=>{ im.onload=ok; im.onerror=no; im.src=s.u; }); let src=im; if(typeof createImageBitmap==='function') try{ src=await createImageBitmap(im); }catch(e){ src=im; }
     const T=ramp20(z.q[0],z.q[1]); let wk=SEA20.wk; if(!wk){ wk=SEA20.wk=document.createElement('canvas'); wk.width=720; wk.height=512; } const g=wk.getContext('2d',{willReadFrequently:true});
     for(let f=0;f<SEA20.N;f+=SEA20.sk){ if(z.drop) break; g.drawImage(src,(f%4)*720,(f>>2)*512,720,512,0,0,720,512); const I=g.getImageData(0,0,720,512), D=new Uint32Array(I.data.buffer); for(let i=0;i<D.length;i++) D[i]=T[D[i]&255];
-      const c=document.createElement('canvas'); c.width=720; c.height=512; c.getContext('2d',{alpha:false}).putImageData(I,0,0); z.fr[f]=c; await nap20(G&&G.phase&&!G.intro?24:0); }
-    if(src!==im&&src.close) src.close(); if(z.drop){ z.fr=[]; z.st=0; z.drop=0; } else { z.st=2; z.born=SEA20.t; } })();
+      const c=document.createElement('canvas'); c.width=720; c.height=512; c.getContext('2d',{alpha:false}).putImageData(I,0,0); z.fr[f]=c; await nap20(screenName!=='game'?10:G&&!G.intro?24:0); }
+    if(src!==im&&src.close) src.close(); if(z.drop){ z.fr=[]; z.st=0; z.drop=0; } else { z.st=2; z.born=screenName==='game'?SEA20.t:SEA20.t-99; } })();
   return z.pr=r.catch(e=>{ z.st=0; z.bad=(z.bad||0)+1; z.fr=[]; }); }
 function freeSea20(keep){ for(const k in SEA20.set){ if(keep.includes(k)) continue; const z=SEA20.set[k]; if(z.st===1) z.drop=1; else { z.fr=[]; z.st=0; } } }
 /* where the film stands: the pattern row at the top edge of the screen, continuous over the end of a map and over a change of map */
@@ -18543,7 +18543,9 @@ function load19(k){ const m=get19(k); if(!m||m.st>0) return m; m.st=1; m.got=0; 
 function free1_19(m,st){ for(const b of m.img) if(b&&b.close) try{ b.close(); }catch(e){} m.img=[]; m.got=0; m.st=st||0; m.tile=null; m.cut={}; }
 function free19(keep){ freeSea20(keep.concat(BG&&BG.map?[BG.map.k]:[]).map(k=>MAPS19[k]&&MAPS19[k].sea?MAPS19[k].sea.join('|'):'')); for(const k in ART19.m){ const m=ART19.m[k]; if(keep.includes(k)||m.st!==2) continue; if(BG&&BG.map===m) continue; free1_19(m,0); } }
 const need19=lv=>{ const k=LV19[((lv||1)-1)%NLEVELS]; return k==='s04'?[k,'s4far','s4sea']:ARENA19[k]?[k,ARENA19[k][0]]:k?[k]:[]; };
-function preload19(lv){ for(const k of need19(lv)){ load19(k); if(typeof skyLoad20==='function') skyLoad20(k); if(ARENA19[k]) bank19(ARENA19[k][1]); } }
+function preload19(lv){ for(const k of need19(lv)){ const m=load19(k); if(m&&m.sea) sheet20(m.sea[2]); if(typeof skyLoad20==='function') skyLoad20(k); if(ARENA19[k]) bank19(ARENA19[k][1]); } }
+/* the waves of the next sortie are coloured while the player is in the hangar or in the Boss Rush menu, so the sea moves from the first moment */
+function seaAhead20(lv,scr){ setTimeout(()=>{ try{ if(screenName!==scr) return; const m=get19(LV19[((lv||S.level||1)-1)%NLEVELS]); if(!m||!m.sea) return; freeSea20([m.sea.join('|')]); build20(setOf20(m.sea)); }catch(e){} },800); }
 /* the two sorties high above the clouds: the ground passes slowly, and the carrier group comes into view just as its boss fight begins */
 const SLOW20={s04:0.45,s05:0.5}, SLOW0_20={s04:2900,s05:4200};
 const map19=()=>BG&&BG.map&&BG.map.st>0?BG.map:null;
@@ -18648,7 +18650,8 @@ function arena19(M,dt){ const A=ARENA19[M.k]; if(M.ar){ const a=M.ar; if(!BG.fre
 /* a thin progress bar under the mission card while the pictures are still coming in */
 { const _di=drawIntro17; drawIntro17=function(){ const r=_di.apply(this,arguments), I=G&&G.intro, m=BG&&BG.map; if(I&&m&&m.st===1&&(I.h||0)>0.35){ const w=120, x=W/2-w/2, y=Math.round(H*0.47), k=m.n?m.got/m.n:0; ctx.save(); ctx.globalAlpha=clamp((I.h-0.35)/0.25,0,1); ctx.fillStyle='rgba(8,12,20,.78)'; ctx.fillRect(x-3,y-3,w+6,10); ctx.fillStyle='#24344a'; ctx.fillRect(x,y,w,4); ctx.fillStyle='#ffb045'; ctx.fillRect(x,y,Math.max(4,w*k),4); hudText('LOADING MAP',W/2,y+13,'#cfe0ee',1,'center'); ctx.restore(); } return r; }; }
 { const _sl=startLevel; startLevel=function(){ const r=_sl.apply(this,arguments); try{ const nx=S.level%NLEVELS+1; free19(need19(S.level).concat(need19(nx))); if(BG.map&&BG.map.st===2) setTimeout(()=>preload19(nx),9000); else setTimeout(()=>preload19(nx),20000); }catch(e){} return r; }; }
-if(typeof openHangar==='function'){ const _oh=openHangar; openHangar=function(){ const r=_oh.apply(this,arguments); try{ preload19(S.level); }catch(e){} return r; }; }
+if(typeof openHangar==='function'){ const _oh=openHangar; openHangar=function(){ const r=_oh.apply(this,arguments); try{ preload19(S.level); seaAhead20(0,'hangar'); }catch(e){} return r; }; }
+{ const _or=openRushSel; openRushSel=function(){ const r=_or.apply(this,arguments); try{ preload19(1); seaAhead20(1,'rushsel'); }catch(e){} return r; }; }
 setTimeout(()=>{ try{ preload19(S&&S.level||1); }catch(e){} },600);
 /* steam from the pipe joints in the last sortie: ragged vapour instead of flat discs, and only where there are pipes */
 const PUFF19=[];
